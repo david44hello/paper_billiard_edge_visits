@@ -1,0 +1,1528 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic,tikz}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\hypersetup{
+  pdftitle={Complex Periodic Orbits in a Nonalgebraic Birkhoff Billiard Band Would Hit Almost Every Wall Point over Every Phase Arc},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\DeclareMathOperator{\ord}{ord}
+
+\title[Complex Periodic Orbits in a Nonalgebraic Billiard Band]{Complex Periodic Orbits in a Nonalgebraic Birkhoff Billiard Band Would Hit Almost Every Wall Point over Every Phase Arc}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37C83; Secondary 30D35, 31A15, 37J35}
+\keywords{planar billiards, Birkhoff conjecture, integrable bands, meromorphic continuation, value distribution, logarithmic capacity}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25865334}{January 1, 2027, 12:10 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MJVQD.TZTKS}{mathpreprints.org/MJVQD.TZTKS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Suppose that a strictly convex planar billiard table with real analytic boundary of positive curvature is not algebraic, and that it still has an open band of chords on which the billiard map is an analytic translation and the impacts trace the boundary regularly. Whether such a table exists is an open form of Birkhoff's question. We follow its orbits to complex phases, up to the height where the joint continuation of the impacts in phase and rotation stops. Assume that the continued boundary germs have the plane as universal cover, and take a rational rotation of finite height. We prove that below this height the complex orbits hit the wall again and again. Take any wall label outside one set of logarithmic capacity zero, any arc of phases, and any two impacts that are one or two steps apart in the period. Then at least one of the two visits this label infinitely often over this arc as the phase approaches the edge. The weighted visits of the two together have an explicit lower rate that requires no growth condition on the continued wall. For each such label and each single impact, the weighted visits over a full period of phases have total weight asymptotic to half the mean absolute imaginary part of the lifted label. Tested against fixed continuous functions, they are distributed over the phases like this absolute imaginary part. All but a vanishing fraction of this weight persists when the rotation and the label vary in explicit shrinking complex disks. Almost nowhere on the upper edge does a chord line have an angular limit. At nonreal rotations, for every type of cover, the height is continuous, and it is H\"older continuous of exponent one half near every point of an open dense set.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MJVQD.TZTKS}{mathpreprints.org/MJVQD.TZTKS} and \href{https://github.com/david44hello/paper_billiard_edge_visits/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 12:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25865334}{doi:10.5281/zenodo.25865334} (latest \href{https://doi.org/10.5281/zenodo.25865333}{25865333}) \textperiodcentered{} \href{https://github.com/david44hello/paper_billiard_edge_visits/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_billiard_edge_visits/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+\subsection{The question}
+A billiard ball in a strictly convex plane table moves along straight chords and is reflected at the boundary with equal angles. In an elliptic table the chords that are tangent to one confocal ellipse stay tangent to it, and these invariant families of chords fill a whole neighborhood of the boundary of phase space. The Birkhoff conjecture, traditionally attributed to Birkhoff~\cite{Birkhoff} and first printed by Poritsky~\cite{Poritsky}, says that ellipses are the only convex tables with an integrable billiard. Tables close to ellipses are treated in~\cite{ADK,KS}. OpenAI~\cite[Theorem~1.2]{Collar} proves the conjecture for smooth tables of positive curvature with a continuous family of caustics that fills a collar of the boundary.
+
+A harder form of the question allows the invariant curves to fill only some open band of chords, away from the boundary. \emph{Can a table that is not an ellipse have such a band?} Huang~\cite{Huang} proves rigidity from rational caustics in an interior interval for tables close to a fixed noncircular ellipse, and Chen~\cite{ChenAlg} treats algebraic tables. For real analytic tables whose boundary lies in no algebraic curve the question is open in general.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=12.4cm,y=4.1cm]
+\fill[blue!7] (0.36,0) rectangle (0.60,1);
+\draw[gray!70] (0,0) -- (1,0);
+\draw[gray!70] (0,0) -- (0,1) (1,0) -- (1,1);
+\draw[very thick] (0,1) -- (1,1);
+\draw[dashed,gray!80] (0,0.80) -- (1,0.80);
+\foreach \kk in {1,...,7} {
+  \pgfmathtruncatemacro{\nn}{round(2.2*1.5^\kk)}
+  \pgfmathsetmacro{\hh}{1-0.72^\kk}
+  \foreach \ii in {1,...,\nn} {
+    \pgfmathsetmacro{\xx}{mod(\ii/\nn+0.377*\kk,1)*0.97+0.015}
+    \pgfmathsetmacro{\yy}{\hh+0.035*sin(211*\ii+97*\kk)}
+    \pgfmathtruncatemacro{\pp}{mod(\ii+\kk,2)}
+    \ifnum\pp=0
+      \fill[blue!65!black] (\xx,\yy) circle[radius=0.06cm];
+    \else
+      \draw[orange!85!black,thick] (\xx,\yy) ++(-0.045cm,-0.045cm) rectangle ++(0.09cm,0.09cm);
+    \fi
+  }
+}
+\node[left,font=\footnotesize] at (0,1) {$\Im y=h$};
+\node[left,font=\footnotesize] at (0,0.80) {$\Im y=R$};
+\node[left,font=\footnotesize] at (0,0) {$\Im y=0$};
+\node[below,font=\footnotesize] at (0.48,0) {arc $J$ of phases};
+\node[below,font=\footnotesize] at (0.06,0) {real orbit};
+\end{tikzpicture}
+\caption{Schematic picture of Theorem~\ref{s:th:labels}, not a computation. The strip shows one period of complex phases $y$ at a rational rotation, from the real orbit up to the height $h$ where the continuation stops. The dots are the phases at which one site hits a prescribed wall label outside the exceptional set. The squares are the phases at which the next site hits the same label. Together the two sites hit it infinitely often over every arc $J$. The theorem bounds from below how fast their weighted number grows as the dashed row $R$ rises to the edge.}\label{fig:strip}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{What was known near the upper edge of a band on a nonalgebraic table, and what is new here. Except in the last row the universal cover of the continued wall is the plane. The first two rows concern rational rotations of finite height.}\label{tab:new}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}}
+\toprule
+ & Known from~\cite{Heights} & New here\\ \midrule
+Visits to a wall label & Over the full circle of phases each impact visits almost every label infinitely often & Over every arc of phases, explicit rates for any two impacts one or two steps apart, counted together (Theorem~\ref{s:th:labels}). For one impact over the full circle, the total weight, its distribution and its persistence (Theorem~\ref{t:th:profile})\\ \addlinespace[4pt]
+Chord lines & The orbit as a whole leaves every compact set of labels at the edge & At almost every point of the edge no chord has an angular limit (Theorem~\ref{q:thm:angle}). Each chord passes through almost every wall point at an explicit rate (Theorem~\ref{s:th:labels})\\ \addlinespace[4pt]
+Mean height of the label & It tends to infinity at every rational rotation of finite height & At depth $d$ it is $o(\log(1/d))$ at almost every real rotation (Theorem~\ref{r:thm:mean})\\ \addlinespace[4pt]
+Nonreal rotations & The height is superharmonic, and its Riesz measure has no atoms & The height is continuous, and it is locally H\"older of exponent $\tfrac12$ on an open dense set (Theorem~\ref{q:thm:holder})\\ \bottomrule
+\end{tabular}
+\end{table}
+
+One way to attack it is to suppose that a nonalgebraic analytic table has a band, and to follow its orbits to complex values of the phase. In~\cite{Heights} we showed that the continuation of the impacts stops at a height which is a superharmonic function of the complex rotation, and that at a rational rotation of finite height the orbit as a whole leaves every compact set of wall labels as the phase approaches this edge. Here we describe what the orbit does on its way there. It does not settle down. Over every arc of phases it hits almost every wall label again and again, at a rate that we can bound from below. For almost every label and each single impact we find the total weight of the visits and their distribution over the phases. Almost all of this weight survives changes of the rotation and the label in explicit complex disks that shrink toward the edge. Every band on a nonalgebraic table whose continued wall has the plane as universal cover would have to show all of this at each of its rational rotations of finite height. So each theorem below is a condition on a possible counterexample. We do not decide whether such a band exists. Figure~\ref{fig:strip} shows the main result, and Table~\ref{tab:new} compares the results with what was known.
+
+\subsection{Setting and notation}\label{sec:setting}
+Throughout we assume that the table is a bounded strictly convex planar billiard table whose boundary is real analytic, has positive curvature and lies in no algebraic curve. We also assume that on an open annulus of transverse directed chords there are real analytic coordinates $(y,t)\in\TT\times I$, where $\TT=\RR/2\pi\ZZ$ and $I\subset(0,\pi)$ is an open interval, in which the billiard map is
+\[
+                     (y,t)\longmapsto(y+t,t).
+\]
+We call $y$ the \emph{phase} and $t$ the \emph{step}, or rotation. For each $t\in I$ the impact $X(\cdot,t)$ is assumed to parametrize the boundary by an orientation preserving analytic diffeomorphism. Such a chart is an \emph{analytic translation band with regular impact projections}. It may stay away from grazing chords.
+
+\paragraph{The height.}
+Around an interior real step take a small complex step disk $B$ with $B\cap\RR\subset I$, and $a>0$ such that the impact is analytic on the basic strip $|\Im y|<2a$ over $B$ and $|\Im t|<a/8$ on $B$. The \emph{upper height} $h(t)\in(a,\infty]$ of $t\in B$ is the supremum of all $l>a$ for which $X$ continues single-valuedly and meromorphically to
+\[
+                     \{-a<\Im y<l\}\times V
+\]
+for some neighborhood $V$ of $t$, agreeing with the basic data. The neighborhood may shrink as $l$ grows. This is the joint height of~\cite[\S1.2]{Heights}, which follows the joint widths of~\cite[\S4]{Collar}. It is superharmonic in $t$ and finite outside a polar set~\cite[Theorem~1.1]{Heights}.
+
+\paragraph{Labels.}
+Consider the surface whose points are the irreducible one-dimensional analytic germs in $\CC\PP^2$, marked at their base points, where a small disk in the normalization of the branch is a chart. Its component that contains the real oval is a Riemann surface, and it continues the boundary by analytic continuation of its local branches. We call it the continued wall, or the surface of normalized boundary germs. By~\cite[Lemma~6.1]{Orbits} it has universal cover $\{|\Im u|<H\}$ for some $0<H\le\infty$, where $u\mapsto u+2\pi$ is one positive turn. We say that the \emph{cover is the plane} if $H=\infty$. Let $\Gamma$ be the $2\pi$-periodic holomorphic evaluation map from this cover to $\CC\PP^2$. It traces the oval once on a period of the real axis. Write $Z,W$ for the two meromorphic isotropic coordinates of $\Gamma$, the first Cartesian coordinate plus or minus $\ii$ times the second. By~\cite[\S\S1.2, 4.1]{Heights} there is a holomorphic \emph{lifted label} $s$ on the unwrapped domain $-a<\Im y<h(t)$ with
+\[
+ X(y,t)=\Gamma(s(y,t)),\qquad s(y,t)=y+U(y,t),\qquad |\Im s|<H,
+\]
+where $U$ is $2\pi$-periodic in $y$ and real on the real chart. When the cover is the plane, put $\gamma(e^{\ii u})=\Gamma(u)$. So $\gamma$ maps $\CC^\times=\CC\setminus\{0\}$ to the projective image of the continued wall, and we call $c\in\CC^\times$ a \emph{label} of the wall point $\gamma(c)$. Different labels can have the same wall point.
+
+\paragraph{A rational step.}
+In all statements about a rational step we assume that
+\begin{equation}\label{eq:standing}
+ H=\infty,\qquad b=2\pi p/q\in B\cap I,\quad p,q\in\mathbb N,\quad \gcd(p,q)=1,\qquad h:=h(b)<\infty .
+\end{equation}
+Then $q\ge3$, and $h$ without an argument always means this number. By reflection $s(\cdot,b)$ is holomorphic on $|\Im y|<h$. For $j\in\ZZ$ put
+\[
+ s_j(y)=s(y+jb,b),\qquad g_j(y)=e^{\ii s_j(y)},\qquad X_j(y)=\Gamma(s_j(y)).
+\]
+We have $s_{j+q}=s_j+2\pi p$, so that $g_j$ and $X_j$ depend only on $j$ modulo $q$. We call $j$ a \emph{site}. The \emph{cyclic distance} of two sites is the smaller number of iterations between them in either direction. Let $B_j$ be the line through $X_j$ and $X_{j+1}$, extended projectively by cancellation. A visit of site $j$ to the label $c$ is a solution $y$ of $g_j(y)=c$. Then both lines $B_{j-1}(y)$ and $B_j(y)$ pass through $\gamma(c)$. Conversely a line can pass through $\gamma(c)$ while both of its impacts have other labels.
+
+We write $d(y)=h-\Im y$ for the depth below the upper edge, $J$ for an open arc of $\TT$ and $|J|$ for its angular length, and $L=\log(1/(h-R))$ for a row of height $R<h$. For $0<R_0<R<h$ let
+\begin{equation}\label{eq:counts}
+ V_j(c)=\sum_{g_j(y)=c}(R-\Im y)\ord_y(g_j-c),\qquad
+ N_j(c)=\sum_{B_j(y)\cdot\gamma(c)=0}(R-\Im y)\ord_y(B_j\cdot\gamma(c)),
+\end{equation}
+where the dot is the pairing of line and point coordinates, which vanishes when the point lies on the line. Both sums run over one period of phases with $\Re y\bmod2\pi\in J$ and $R_0<\Im y<R$. We use local nonvanishing representatives of projective maps, and give an identically vanishing test infinite count. Derivatives of $Z,W$ are taken in the label $u$. The \emph{spherical derivative} is $F^\#=|F'|/(1+|F|^2)$, with the reciprocal at poles. A \emph{polar exception} is a Borel set of logarithmic capacity zero.
+
+\subsection{Visits to a prescribed label}
+The rate depends on the continued wall through one increasing function. For $\kappa\ge1$ put
+\begin{equation}\label{eq:wallarea}
+ \mathcal E(\kappa)=\frac1\pi\int_{|\Im u|\le\kappa+1}(\kappa+1-|\Im u|)
+        \big((Z^\#)^2+(W^\#)^2\big)\,\dd A(u),\qquad
+ \mathcal D(\kappa)=10^6q\,(1+\kappa+\mathcal E(\kappa)),
+\end{equation}
+with ordinary area over one period of $\Re u$. The function $\mathcal E$ is continuous and strictly increasing, and $\mathcal E(\kappa)/\kappa\to\infty$ (Section~\ref{s:sec:exit}). There is a constant $C_q$ depending only on $q$, specified in~\eqref{eq:Cq}. For an integer $r\ge0$ and large $L$ let $\kappa=\tau_r(L)$ be the unique solution of
+\begin{equation}\label{s:eq:inverse}
+                 L=C_q\,\mathcal E(\mathcal D^{\circ r}(\kappa)),
+\end{equation}
+where $\mathcal D^{\circ0}$ is the identity. Each $\tau_r$ increases continuously to infinity.
+
+\begin{theorem}[Visits over every arc]\label{s:th:labels}
+Assume~\eqref{eq:standing}. There is one polar exception such that for every label $c\in\CC^\times$ outside it, every nonempty open arc $J$ and every $0<R_0<h$,
+\[
+  \liminf_{R\uparrow h}\frac{\sum_{j\in I_*}V_j(c)}{\tau_r(L)}\ge a_0|J|
+\]
+with an absolute constant $a_0>0$, for each of the following choices.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Set of sites $I_*$ & $r$\\ \midrule
+Whole cycle $0,\dots,q-1$ & $0$\\
+Two sites of cyclic distance one & $\lceil(q-2)/2\rceil$\\
+Two sites of cyclic distance two & $1+\lceil(q-3)/2\rceil$\\ \bottomrule
+\end{tabular}
+\end{center}
+With the value of $r$ for distance one, also every single chord satisfies
+\[
+                 \liminf_{R\uparrow h}\frac{N_i(c)}{\tau_r(L)}\ge a_0|J|\qquad(0\le i<q).
+\]
+\end{theorem}
+
+Each visit, counted once, has weight less than $h$. So for every such label, every open arc and every pair of sites at distance one or two, at least one member of the pair visits the label infinitely often over that arc as the phase approaches the upper edge. Which member it is can depend on the arc, and the visits of the two sites need not be simultaneous. Every chord line passes through $\gamma(c)$ infinitely often over every arc. No growth condition on the continued wall is needed. If $\mathcal E(\kappa)=O(\kappa^m)$ with $m>1$, then $\tau_r(L)\ge C_*L^{1/m^{r+1}}$ for large $L$, with $C_*>0$ depending on the wall, on $q$ and on the bound for $\mathcal E$. On the full circle all $V_j(c)$ are equal by translation. On a short arc the growth of the count at one single site stays open. The case of distance two is empty for $q=3$.
+
+The next theorem gives the size of the count at one site up to a relative error that tends to zero, and its distribution in phase. It also follows the visits to nearby complex steps $t$ and labels $z$. There we do not assume that the orbit closes after $q$ steps, and we use the finite segment
+\[
+ S_{j,t}(y)=s(y+jt,t),\qquad g_{j,t}(y)=e^{\ii S_{j,t}(y)}\qquad(0\le j\le q)
+\]
+wherever the translated arguments lie in the domain of $s$. Fix $0\le R_0<h$. For $R_0<R<h$ and $z\in\CC^\times$ define the measure
+\begin{equation}\label{eq:measure}
+ \VV_{j,t}^{z}(R)=\sum_{\substack{g_{j,t}(y)=z\\R_0<\Im y<R}}
+ (R-\Im y)\ord_y(g_{j,t}-z)\,\delta_{\Re y\bmod 2\pi}
+\end{equation}
+over one period, for steps $t$ at which the closed region of the count, translated by $jt$, lies in the domain. Thus $\VV_{j,b}^{c}(R)(J)=V_j(c)$, where~\eqref{eq:counts} is extended to the bottom $R_0=0$ by the same formula. Put $\dd\lambda=\dd x/(2\pi)$ and
+\[
+ v_R(x)=\Im s(x+\ii R,b),\qquad m(R)=\int_\TT|v_R|\,\dd\lambda .
+\]
+By~\cite[Theorem~1.3]{Heights}, $m(R)\to\infty$ as $R\uparrow h$. For small $d=h-R>0$ let $\rho(d)$ be the supremum of all $0<r\le d/1000$ for which the disk $|t-b|<r$ lies in $B$ and $h(t)>h-d/8$ on it. It is positive because $h(\cdot)$ is lower semicontinuous, and the open disk of radius $\rho(d)$ has the same property, as a union of such disks. With constants $C\ge e$ and $A>2$ that depend only on the data at $b$ and are fixed by the bounds~\eqref{t:eq:P}, put
+\begin{equation}\label{t:eq:disks}
+ P(d)=C d^{-A}(1+\log(1/\rho(d))),\quad
+ \mathcal B_R(c)=\{(t,z): |t-b|\le\rho(d)P(d)^{-5},\ |z-c|\le P(d)^{-4}\}.
+\end{equation}
+
+A row $R$ is \emph{late} if it is close enough to $h$. \emph{Central} means at $(t,z)=(b,c)$. For a collection of central visits that continue to other parameters, the \emph{matched} weight at a parameter is the weight of the continued visits, and the \emph{unmatched} weight is the weight of all other visits in the count there. The fixed data are the table, the chart, the step $b$ and the disk $B$.
+
+\begin{theorem}[Distribution and persistence at one site]\label{t:th:profile}
+Assume~\eqref{eq:standing}. For all $c\in\CC^\times$ outside one polar exception, every $R_0$ as above and each $0\le j\le q$, uniformly for $(t,z)\in\mathcal B_R(c)$ as $R\uparrow h$,
+\begin{equation}\label{t:eq:weak}
+ \int_\TT \chi\,\dd\VV_{j,t}^{z}(R)=
+       \tfrac12\int_\TT\chi(x)\,|v_R(x+jb)|\,\dd\lambda(x)+o(m(R))
+\end{equation}
+for every fixed continuous function $\chi$ on $\TT$. In particular the total weight is $(\tfrac12+o(1))\,m(R)$. For $\chi\in C^2(\TT)$ and $1/2<\beta<1$ the absolute error is at most
+\begin{equation}\label{t:eq:error}
+ C_2\left(\|\chi\|_{C^1}(1+m(R)^\beta)
+       +\|\chi''\|_\infty\left(1+\int_0^R m(r)\,\dd r\right)\right).
+\end{equation}
+For each sufficiently late $R$ and each site there is a collection of simple central visits in the count at $(b,c)$, each continuing holomorphically as a simple visit in the count throughout $\mathcal B_R(c)$. The continuations remain distinct within that site. Their maximum displacement on the complex phase cylinder, measured by Euclidean distance modulo $2\pi$, tends to zero. For this same collection the unmatched weight at each parameter is $O(1+m(R)^\beta)$ for every $1/2<\beta<1$, and the sum of absolute changes of the matched weights from their central values is $o(1)$. The bounds are uniform on $\mathcal B_R(c)$. The constant $C_2$ and all other constants may depend on the fixed data and on $R_0,c,\beta$.
+\end{theorem}
+
+For late rows the sets $\mathcal B_R(c)$ avoid $z=0$, and they shrink as $R$ increases. Only the center $c$ has to avoid the exception. The label $z$ is free in its disk. Dividing by $m(R)/2$ gives the same weak limit points as for the probability densities $|v_R(x+jb)|/m(R)$, along the same sequences. We do not claim that there is only one limit. If $h(t)\ge h-C_1|t-b|^\sigma$ near $b$ for some $C_1,\sigma>0$, then $\rho(d)\ge d^K$ for each fixed $K>\max(1,1/\sigma)$ and all small $d$, and both radii in~\eqref{t:eq:disks} are at least fixed positive powers of $d$. We do not know such a bound at rational steps.
+
+\subsection{No angular limits}
+\begin{theorem}[Oscillation at the edge]\label{q:thm:angle}
+Assume~\eqref{eq:standing}. As $y$ approaches $x+\ii h$ from below, for almost every real $x$ in length none of the $q$ chord lines $B_j(y)$, $0\le j<q$, has a nontangential limit in the dual projective plane, and at most $\lfloor q/3\rfloor$ of the labels $g_j(y)$, $0\le j<q$, have nontangential limits in the Riemann sphere.
+\end{theorem}
+
+\subsection{The height off the real line}
+The size of the disks in Theorem~\ref{t:th:profile} depends on how fast the height can drop near $b$. At nonreal steps we can say how regular it is. Here the cover may be the plane or a strip, $0<H\le\infty$. Let $\mathcal L(w,t)$ be the centered line through the impacts at $w-t/2$ and $w+t/2$, and $h_{\mathcal L}$ its upper height, defined as for $X$ with $w$ in place of $y$. By~\cite[Theorem~1.1]{Heights}, $h_{\mathcal L}(t)=h(t)+|\Im t|/2$.
+
+For this theorem we take $B$ so small that the following holds at every step of $B$ on the basic real phase circle: incidence is transverse, the line coordinates have full rank, and three of the basic chords do not pass through one point. By openness of the corresponding real conditions this is true after $B$ is shrunk about its real center.
+
+\begin{theorem}[Continuity and H\"older bounds]\label{q:thm:holder}
+On $B\setminus\RR$ the two heights $h$ and $h_{\mathcal L}$ are continuous with values in $(0,\infty]$. They are finite and locally H\"older of exponent $1/2$ on an open dense subset. Let $D\subset B\setminus\RR$ be a disk on which $h$ is finite everywhere and harmonic on no nonempty open subdisk. At every point of $D$ both heights are locally H\"older of some positive exponent, which may depend on the point.
+\end{theorem}
+
+We obtain the exponent $1/(\nu+2)$ near a point of $D$, where $\nu$ is the maximal order of vanishing in phase, along the upper row, of two explicit determinants (Section~\ref{sec:heights}). We have no such bound at the boundary of a region where $h$ is harmonic, and none at real steps.
+
+
+\subsection{Further results}
+The methods give more, and we state these results where we prove them.
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Chords through a wall point.} Outside a polar exception the weighted number of times that one chord passes through $\gamma(c)$ diverges over every arc. Let complex steps $t$ approach $b$ with $\sigma\Im t\ge0$, $\sigma=\pm1$. Then the count for the neighboring line $\mathcal L(y-\sigma t/2,t)$ below the height $\min(h,h(t))$ tends to infinity (Theorem~\ref{q:thm:counts}). At the step $b$ itself the number of chords through $\gamma(c)$, weighted and summed over the cycle, grows at least like $\log(1/(h-R))$ if the spherical derivatives of $Z,W$ grow at most exponentially (Theorem~\ref{r:thm:chord}), or if one of two area conditions holds (Theorem~\ref{s:th:chords}).
+\item \emph{A smaller weight.} For the two coordinates $Z,W$ and their first two derivatives together, the count over the cycle diverges even with the weight $d/(1+|\log d|)$ (Theorem~\ref{r:thm:weight}).
+\item \emph{Displaced labels.} The integrated spherical area of $Z$ and $W$ along the orbit grows at least logarithmically after an average over small label translations (Theorem~\ref{r:thm:position}).
+\item \emph{Nearby steps and one site.} The rates of Theorem~\ref{s:th:labels} persist on the sets $\mathcal B_R(c)$ (Theorem~\ref{t:th:arcs}). For a single site we find moving sets of phases, each of at least two thirds of the circle, that carry a lower bound of this kind (Theorem~\ref{t:th:one}).
+\end{itemize}
+Appendix~\ref{app:slow} constructs, for every $q\ge5$, abstract cyclic labels without a reflection law that escape as slowly as we like. So the escape of the orbit alone gives no rate. Appendix~\ref{app:walls} constructs analytic walls that separate the growth conditions in Theorems~\ref{r:thm:chord} and~\ref{s:th:chords}. We do not claim a translation band on them.
+
+\subsection{Relation to prior work}
+This paper builds on our earlier public papers~\cite{Heights} and~\cite{Orbits}, and on the joint continuation widths of OpenAI~\cite[\S4]{Collar}. From~\cite{Heights} we take the superharmonic height, the escape of the orbit at a rational step of finite height, the quartic formula for the phase speeds, and a polynomial test for a wall invariant. From~\cite{Orbits} we take the cover of the surface of boundary germs, and the wall invariant behind Theorem~\ref{r:thm:mean} rests on its Theorems~23.1 and~25.1. That paper proves that ellipses are the only convex analytic tables with an integrable band and algebraic bounces. Here we assume no algebraic relation between the bounces. Chen~\cite{Joint} constructs analytic translation charts near rational leaves of filled analytic twist bands. We start from a given chart. Glutsyuk~\cite{Glu} studies complex algebraic caustics. From classical function theory we use the theorems of Plessner, in the form recalled in~\cite[Theorem~A and Theorem~1]{Plessner}, of Luzin and Privalov, and of Fatou, and Jensen's formula with potentials of bounded type.
+
+\section{Idea of the proof}
+
+\paragraph{Why there is no limit (Sections~\ref{sec:angle} and~\ref{q:sec:counts}).}
+At a rational step the orbit as a whole leaves every compact set of labels at the edge. Suppose that one chord line had angular limits on a set of positive length. By Plessner's theorem, at almost every point of the edge, a label without a finite limit has dense image near this point, and then the whole wall would lie on the limiting line. So both endpoint labels of the chord have limits, which are finite and nonzero. The reflection law passes the limits on to the next chord, and after one full cycle of $q$ sites all labels have finite nonzero limits. This contradicts the escape.
+
+\paragraph{Time to exit (Section~\ref{sec:exit}).}
+The fourth powers of the phase speeds $s_j'$ are rational in the wall data through order two at the $q$ impacts, with one common denominator. Suppose that this denominator, suitably normalized, has modulus $\delta$ at a phase of depth $d$. Starting from label disks of radius one, it stays above $\delta/2$ on a product of label disks of radius comparable to $\delta$, and there all speeds are at most a constant times $\delta^{-1/4}$. But the orbit has to leave this product before it reaches the edge. Hence $d$ is at least a constant times $\delta^{5/4}$. This is a first exit estimate, and the exponent comes from the quartic formula. Its logarithm bounds the size of the wall data along the orbit from below by $\tfrac45\log(1/d)$.
+
+\paragraph{Stop by layers (Sections~\ref{s:sec:exit}--\ref{sec:labelcounts}).}
+Time to exit speaks about the whole cycle. To reach two sites we use the reflection law. For three consecutive labels it gives a superharmonic majorant of the height of one of them on the region where the heights of the two others are controlled (Lemma~\ref{s:lem:triple}). We run a superharmonic comparison and stop it where any label first reaches its own cutoff. The cutoffs grow fast from one layer of sites to the next, so that the later layers cost almost nothing at the center. Therefore the two sites of the first layer must already be high on average. We call this technique \emph{stop by layers}. A different stopping rule, by the history of a path, is used in~\cite[\S10.3]{Collar}. Jensen's formula turns the average height into visits, for all labels outside a polar set.
+
+\paragraph{Switch at low speed (Sections~\ref{t:sec:transfer}--\ref{sec:onesite}).}
+A visit with speed $|s'|$ bounded below continues to nearby steps and labels by Rouch\'e's theorem. The danger is in the slow visits. We take the minimum of two functions, a normalized $\log(1/|s'|)$ and a bounded potential of the labels. The second one is selected only where the speed is so small that the positive part of its Laplacian is bounded. At the slowest visits it is selected, and there its negative Laplacian counts them, after an area term is added as in~\eqref{t:eq:mu}. So their total weight is bounded on average over the labels (Lemma~\ref{t:lem:slow}). The tool is the classical pasting of superharmonic functions. We call its use here, with the speed as the switch, \emph{switch at low speed}. What remains is matched one to one, and Jensen's formula identifies the total weight and its distribution.
+
+\paragraph{The missing heights (Section~\ref{sec:heights}).}
+At a nonreal step the chord line continues beyond the upper row of impacts. Two holomorphic determinants built from it have finitely many zeros on the central row. If the height drops by $d$ near this step, then it passes through an interval of heights, of length comparable to $d$, that stays away from all these zeros. We call these \emph{the missing heights}. The minimum of the height on circles is concave in the logarithm of the radius, by the minimum principle on annuli, as in Hadamard's three circles theorem. On the interval of missing heights a cubic inequality for the first derivative of smooth lower supports controls the drop, and integrating it over the logarithm of the radius gives the H\"older bound.
+
+\section{Angular limits at a rational step}\label{sec:angle}
+
+\begin{proof}[Proof of Theorem~\ref{q:thm:angle}]
+Recall that $g_j(y)=\exp(\ii s(y+jb,b))$, that $B_j(y)$ is the line between sites $j,j+1$, with cyclic indices, and that $\gamma:\CC^\times\to\CC\PP^2$ is holomorphic with $\gamma(e^{\ii u})=\Gamma(u)$. By \cite[Theorem~1.3]{Heights},
+\begin{equation}\label{q:eq:escape}
+          \max_{0\le j<q}|\log |g_j(y)||\longrightarrow\infty
+                 \qquad(\Im y\uparrow h)
+\end{equation}
+uniformly in real phase. This is where we use the plane cover.
+
+All limits in this proof are nontangential. Use the Luzin--Privalov uniqueness theorem for meromorphic functions on rectangles with top edge on the given row. A nonzero meromorphic germ continued throughout the rectangle cannot have limit zero on a subset of the edge of positive length. By Plessner's theorem \cite[Theorem~A]{Plessner}, almost everywhere each $g_j$ has a finite limit or has dense image in every centered Stolz angle. The density also follows from the stronger \cite[Theorem~1]{Plessner}, since a missed open disk contains a family of circles of positive measure. To pass from a disk to the flat edge use countably many half disks with diameters in the row. The conformal maps and inverses extend conformally along the open diameters by reflection. Smaller centered angles map into the prescribed angles.
+
+Discard null sets so the following assertions hold whenever the corresponding limits exist.
+\begin{enumerate}
+\item Each limiting $g_j$ belongs to $\CC^\times$ and gives a finite wall point with both isotropic derivatives nonzero. Indeed $g_j$ is nonconstant by its winding and the excluded targets are countable. Use the reciprocal for infinity.
+\item If two neighboring labels have limits, the limiting points differ in both isotropic coordinates by uniqueness applied to the meromorphic projection differences, nonzero on the real orbit. Thus the chord has a limit of finite nonzero slope in those coordinates.
+\item If $g_{j-1},g_{j+1}$ have limits $a_-,a_+$, the cleared reflection equation $R(a_-,u,a_+)$ is nontrivial as a function of the middle label $u$. Here $R$ is the holomorphic equation of \cite[\S6.1]{Heights} in exponential variables. It clears the identity that the product of the two chord slopes in isotropic coordinates equals the squared tangent slope at the middle impact. To prove the assertion choose one fixed $u_*$ per index for which $R(g_{j-1}(y),u_*,g_{j+1}(y))$ is nonzero at one real phase. Indeed fix the two real endpoints, distinct since $q\ge3$, and move the middle point along the real oval toward the first endpoint. One chord tends to the tangent there and the other tends to the transverse line between the endpoints. The cleared denominators are nonzero before reaching the endpoint. Apply uniqueness to the indicated test with this fixed $u_*$.
+\end{enumerate}
+
+If $B_j$ has a limit, both incident labels must have limits. Otherwise density on arbitrarily small angles and incidence put every $\gamma(c)$ on one limiting line. Once two neighboring labels have limits the other incident line at either site also has a limit, by reflection using the finite nonzero slope and the limiting point. Propagation around the orbit contradicts \eqref{q:eq:escape}. Thus no chord and no adjacent pair of labels have limits. If labels two steps apart have limits, density for the intervening label forces $R(a_-,u,a_+)=0$ for every $u$, also excluded. Spacing around the cycle gives the claimed count.
+\end{proof}
+
+\section{Chords through a wall point on every arc}\label{q:sec:counts}
+
+We call a Borel subset of the plane polar if it has logarithmic capacity zero. Equivalently, no compact subset supports a probability of finite logarithmic energy. We first give a local test applicable to general projective curves.
+
+\begin{lemma}\label{q:lem:projective}
+Let $F$ map an open rectangle $Q$ holomorphically to $\CC\PP^n$. Suppose it lacks nontangential limits on a set of positive length on the top edge $\Im y=h_0$. Let $P(c)$ be a holomorphic family of hyperplanes on a connected plane domain with coefficient vectors spanning $\CC^{n+1}$. Outside a Borel polar set of parameters $c$,
+\[
+               \sum_{\substack{y\in Q\\ F(y)\cdot P(c)=0}}
+                (h_0-\Im y)\ord_y(F\cdot P(c))=\infty .
+\]
+Use local nonvanishing representatives and give identically vanishing tests infinite count.
+\end{lemma}
+
+\begin{proof}
+The identically vanishing tests lie in a discrete set by evaluation at one phase and spanning. Elsewhere the weighted count is lower semicontinuous by retaining finite collections of zeros with slightly decreased weights and using Rouch\'e on disjoint disks. If the finite-count set has positive capacity, take a finite-energy probability on a compact subset. Restrict to a compact subset of positive mass on one parameter disk where the counts and the logarithmic potential are bounded above, and normalize. This is possible by countable covers, inner regularity and finiteness of the original potential almost everywhere for that probability. Write $\nu$ for the result and $K$ for the compact set. Its potential with kernel $\log(1/|z-c|)$ remains bounded above on $K$ since the kernel was bounded below on the original compact set. For $z$ off $K$ take a nearest $w\in K$ and use $|w-c|\le2|z-c|$ to obtain an upper bound on the whole plane.
+
+Use a nonvanishing holomorphic representative of $P$ on the parameter disk. For unit vectors $v$ we have uniformly
+\begin{equation}\label{q:eq:pair}
+                     -C\le\int_K\log |v\cdot P(c)|\,\dd\nu(c)\le C .
+\end{equation}
+For the lower bound otherwise take a converging sequence of unit vectors. The limiting scalar is nonzero as a germ by spanning. Around its finitely many zeros on $K$ take disjoint disks with nonzero boundary values and closures in the chart. The nearby functions factor there into monic polynomials of fixed degree and units bounded below uniformly by the minimum principle on the boundary. Each root costs a bounded integral of the negative log distance by the potential bound and bounded distances. Away from the disks use uniform convergence. The upper bound follows from compactness.
+
+Take a half disk in $Q$ with diameter on the upper row and a positive length subset of the bad set on the open diameter. Pull $F$ back to the unit disk by a conformal map onto the half disk taking zero to an interior point $y_b$. Use a holomorphic representative $f$ without common zeros, obtained in an affine chart with a coordinate that is nonzero as a germ by clearing poles of the affine coordinates with a holomorphic function of the exact maximum pole orders. The Jensen weights $\log(1/|z|)$ are bounded by $C(h_0-\Im y)$ outside a compact neighborhood of $y_b$. Indeed the Green function is bounded by that of the half plane below the row, which is the logarithm of the ratio of the distances to the reflected pole and to the pole. Away from the pole use the difference of squared distances. Near the center the averaged Jensen cost is finite by the formula at one fixed larger radius and \eqref{q:eq:pair} at zero, since $\log(1/|z|)\le\frac{\log(1/r_1)}{\log(r_2/r_1)}\log(r_2/|z|)$ for $|z|\le r_1<r_2<1$. The finitely many parameters in $K$ with an incidence at the center have zero probability. Thus averaging Jensen for $f\cdot P(c)$ at each radius gives
+\[
+                 \sup_{r<1}\int_0^{2\pi}\log\|f(re^{\ii\theta})\|\,\dd\theta
+                    <\infty .
+\]
+Indeed the averaged center log is finite and the averaged zero cost is bounded by the central bound plus a constant times the uniform weighted count on $K$. Estimate \eqref{q:eq:pair} justifies interchange on each fixed circle and bounds the mean of $\log\|f\|$ by the averaged scalar mean plus a constant.
+
+The continuous subharmonic function $\log\|f\|$ has a harmonic majorant $H_1$. Take harmonic extensions of its data on increasing concentric circles. They increase by comparison and have bounded value at zero, hence converge by Harnack. Multiply $f$ by $\exp(-H_1-\ii\widetilde H_1)$ using a harmonic conjugate. The bounded holomorphic components have finite angular limits almost everywhere by Fatou's theorem, with one nontrivial component nonzero almost everywhere on the boundary by uniqueness. This yields a projective angular limit almost everywhere on the open diameter, a contradiction.
+\end{proof}
+
+For the remainder of this section assume~\eqref{eq:standing}. For $\sigma=\pm1$ put $M_\sigma(y,t)=\mathcal L(y-\sigma t/2,t)$ and $H_t=\min(h,h(t))$. Take $t$ near $b$ with $\sigma\Im t\ge0$. On an open phase arc $I_0$ with $0<R_0<h$ put
+\[
+                 Q_t=\{y\bmod 2\pi:\Re y\bmod2\pi\in I_0,\ R_0<\Im y<H_t\}.
+\]
+For $c\in\CC^\times$ define
+\[
+ \mathcal P_\sigma(t,c)=
+    \sum_{\substack{y\in Q_t\\M_\sigma(y,t)\cdot\gamma(c)=0}}
+             (H_t-\Im y)\ord_y(M_\sigma(\cdot,t)\cdot\gamma(c)).
+\]
+Write $\mathcal N(t,c)$ for the analogous weighted count of zeros of $\exp(\ii s(y,t))-c$. It counts visits to the label $c$, and not chords.
+
+\begin{theorem}\label{q:thm:counts}
+Assume~\eqref{eq:standing}. There is one Borel polar set $E_0$ of target labels such that for every nonempty open arc $I_0$, both signs and all $R_0$ as above,
+\[
+     \mathcal P_\sigma(b,c)=\infty,\qquad
+     \lim_{t\to b,\ \sigma\Im t\ge0}\mathcal P_\sigma(t,c)=\infty
+                           \quad(c\in\CC^\times\setminus E_0).
+\]
+The same assertions hold for $\mathcal N$ on every arc meeting a closed subset of the phase circle depending only on $b$, of length at least $2\pi(1-\lfloor q/3\rfloor/q)$. For fixed arc and bottom height these limits are uniform on compact subsets of $\CC^\times\setminus E_0$. Both counts are finite at each nearby strictly nonreal step on the indicated side.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{q:lem:projective} to the central chord lines and the family of pencils through $\gamma(c)$, which spans since the wall lies on no line. For the label assertion take the closed support of the length measure restricted to the phases where $g_0$ lacks an angular limit. This is a measurable condition by the Cauchy criterion on countably many cones. Its length bound follows by integrating the count of Theorem~\ref{q:thm:angle} and translating phases. Apply the lemma on each arc meeting this support with $n=1$ and tests $g_0-c$.
+
+Use a countable basis of proper arcs and bottom heights tending to $h$. Every arc contains a basis arc. Add to the exceptional set all labels whose wall points belong to the reduced slice lines at joint indeterminacies of either line map on the central slice below the row. These are countably many because the indeterminacies are locally discrete and no line contains the wall. Countable unions of Borel polar sets are polar, by restricting a finite-energy probability to a positive-mass compact subset of one member.
+
+Retain finitely many zeros in a central open rectangle to exceed any given bound strictly. At each retained incidence the line is jointly holomorphic as a projective map by the last exclusion. Apply Rouch\'e on disjoint closed disks about the zeros as $c,t$ vary, using $H_t\to h$ by lower semicontinuity. Compactness gives uniformity on compact sets of good targets. At each strictly nonreal step on the indicated side, $M_\sigma$ extends past the capped row and is nonconcurrent. For every label $c$ its zeros therefore give a finite count. By incidence there are only finitely many distinct visits to the label, and each has finite multiplicity on that slice.
+\end{proof}
+
+The same polar set may be used at all finite-height rational steps of the chart by countability. Over the full circle and with bottom zero, $\mathcal N(b,c)$ is the integrated count of \cite[Theorem~1.3]{Heights}. Incidence alone allows a different intersection of the line with the wall from the designated impact.
+
+\section{Time to exit}\label{sec:exit}
+
+In this section and the next three we assume~\eqref{eq:standing}. Averages $\av{\cdot}{x}$ and $\av{\cdot}{|\eta|=r}$ use probability measure, uniform in phase or angle.
+
+\subsection{A common denominator for the phase speeds}
+
+We use two facts from \cite[Theorem~1.3 and \S6.1]{Heights}. First,
+\begin{equation}\label{r:eq:escape}
+                      \max_j|\Im s_j(y)|\longrightarrow\infty
+                            \qquad(d(y)\downarrow0)
+\end{equation}
+uniformly in real phase. Second, the quartic calculation there gives
+\begin{equation}\label{r:eq:quartic}
+               (s_j')^4=\frac{A(b)^2 \Upsilon_j^2}{q^2 C_j},
+\end{equation}
+where the prime on $s_j$ is the phase derivative, $A(b)$ is the nonzero oriented area coefficient, $C_j$ is the square of the mixed derivative of chord length in the two labels at $j,j+1$, and $\Upsilon_j$ is the return variation defined below. The area convention is that the mixed derivative times the Jacobian of the first two labels equals $A(b)$.
+
+Indeed start with variations zero and one at sites $j,j+1$. Linearize the reflection equations through the cycle to compute the variation $\Upsilon_j$ at site $j+q$. Use the slope equation
+\[
+ \frac{Z(u_-)-Z(u)}{W(u_-)-W(u)}
+ \frac{Z(u_+)-Z(u)}{W(u_+)-W(u)}
+      =\left(\frac{Z'(u)}{W'(u)}\right)^2 .
+\]
+On the real graph each recursion divides by the derivative in the last site, nonzero by transversality. Clearing denominators multiplies the linearized equation by a unit there. Thus $\Upsilon_j$ is rational in the six entries $Z,W,Z',W',Z'',W''$ at the $q$ sites, with derivatives in the label. So is $C_j$, by squaring the mixed derivative of $\sqrt{\Delta Z\Delta W}$, where the differences are between consecutive sites. All denominators are nonzero on the real graph and $C_j>0$ there. The identity continues meromorphically.
+
+Represent each entry $F$ by a pair $f_F=(a_F,b_F)$ of holomorphic functions on the label cylinder with $F=a_F/b_F$ and no common zero. Such pairs exist by prescribing the pole divisor as the zero divisor of the denominator on $\CC^\times$. Use Euclidean norms. Clear \eqref{r:eq:quartic} to a common denominator and homogenize in each pair, padding by powers of denominator coordinates. We obtain polynomials $P,P_i$ of the same degree $m_{jF}\ge1$ separately in each site and entry, chosen in terms of $q$ alone. Then
+\begin{equation}\label{r:eq:poly}
+ D(y)=P\big((f_F(s_j(y)))_{j,F}\big),\qquad
+       (s_i')^4D(y)=P_i\big((f_F(s_j(y)))_{j,F}\big).
+\end{equation}
+Here $D$ is holomorphic periodic and nonvanishing on the real circle. Only the degrees are determined by $q$ alone. The coefficients may involve the fixed area factor $A(b)$. The identities also hold for unreduced pairs nonzero on that circle, and persist under local multiplication of any pair by a holomorphic unit in its own label.
+
+\subsection{First exit from a product of label disks}
+
+For $F=Z,W$ take fixed reduced pairs $f_F=(a,b_1)$ of $2\pi$-periodic entire functions, with $F=a/b_1$ and no common zero. Represent the first and second derivatives by
+\[
+    (N,b_1^2),\qquad (N'b_1-2Nb_1',b_1^3),\qquad N=a'b_1-ab_1'.
+\]
+These pairs need not be reduced. Both are nonzero on the real oval. Changing the position pair by a unit $\lambda$ multiplies the pair of order $k$ by $\lambda^{k+1}$ for $k=0,1,2$. Use these pairs in \eqref{r:eq:poly}, writing the degrees as $m_{jFk}$ with $F=Z,W$ and $0\le k\le2$. Put
+\[
+ e_{jF}=\sum_k(k+1)m_{jFk},\qquad K=\sum_{j,F,k}k\,m_{jFk},\qquad e_*=\max_F\sum_j e_{jF}.
+\]
+For $y=x+\ii R$ with $x\in\RR$, $0<R<h$ and $0<r\le1$, let $u_j=s_j(y)$ and $H_{jF}=\av{\log\|f_F(u_j+\eta)\|}{|\eta|=r}$.
+
+\begin{lemma}[Time to exit]\label{r:lem:exit}
+Uniformly for these $x,R,r$, writing $d=h-R$ and taking $-\log 0=+\infty$,
+\begin{equation}\label{r:eq:exit}
+ \tfrac45\log(1/d)\le
+       \sum_{j,F}e_{jF}H_{jF}-\log|D(y)|
+         +(K+\tfrac45)\log(1/r)+O_b(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work in independent label variables $v_j$ on $|v_j-u_j|<r$. For each position pair take the harmonic extension of its boundary log norm on that disk. Multiply the pair by the exponential of the negative of this extension plus an imaginary conjugate chosen to make the exponent holomorphic. The new norm is at most one by subharmonicity and the multiplier at the center has modulus $\exp(-H_{jF})$. Form the derivative pairs using these new coordinates and multiply the order $k$ pair by $r^k$. Cauchy gives absolute bounds on the half disks. All polynomials in \eqref{r:eq:poly} remain bounded by a common $C_b\ge1$ on that product, and have acquired the same multiplier relative to the original evaluations. The new central denominator modulus is
+\[
+                  \delta=r^K |D(y)|\exp\left(-\sum_{j,F} e_{jF}H_{jF}\right).
+\]
+The constant $C_b$ also bounds $\delta$. For $\delta>0$, Cauchy on smaller disks therefore gives a concentric product of radius $c_b r\delta$, inside the product of the half disks, on which the new denominator has modulus at least $\delta/2$. On the upward vertical phase segment starting at $y$, until the tuple first exits this product, \eqref{r:eq:poly} bounds each $|s_i'|$ by $(2C_b/\delta)^{1/4}$. By \eqref{r:eq:escape} it must exit before reaching the row. Integration gives $d\ge c'_b r\delta^{5/4}$, proving the lemma. The bound is automatic at a zero of $D$.
+\end{proof}
+
+\subsection{Displaced labels}
+
+For $0<R<h$, label displacement $\eta\in\CC$ and $F=Z,W$ set
+\[
+ T_F(R,\eta)=\frac1\pi\int_{0<\Im y<R}(R-\Im y)
+             \big[(F(s_0(\cdot)+\eta))^\#(y)\big]^2\,\dd A(y),
+ \qquad S=T_Z+T_W,
+\]
+where $\dd A$ is Euclidean area and the integral runs over one period of $\Re y$.
+
+\begin{theorem}\label{r:thm:position}
+Assume~\eqref{eq:standing}.
+There are $c_q,\alpha_q>0$ depending only on $q$ such that as $d=h-R\downarrow0$,
+\[
+             \av{S(R,\eta)}{|\eta|=r}\ge c_q\log(1/d)-O_b(1)
+                   \qquad(d^{\alpha_q}\le r\le1).
+\]
+For each sufficiently small $d$ there is a continuous path from $|\eta|\le d^{\alpha_q}$ to $|\eta|=1$ in the closed unit disk on which $S(R,\eta)\ge(c_q/2)\log(1/d)$.
+\end{theorem}
+
+Constants indexed by $b$ may depend on the table and chart. The bounded error above is uniform in the indicated radii. The path may vary with depth. The estimate does not select $\eta=0$.
+
+\begin{proof}[Proof of Theorem~\ref{r:thm:position}]
+The mean of $\log|D|$ over each horizontal circle is finite, convex in $R$ and bounded below by its tangent at zero. Put
+\[
+ M_F(R,\eta)=\av{\log\|f_F(s_0(x+\ii R)+\eta)\|}{x}.
+\]
+Since $\Delta\log\|f_F\|=2(F^\#)^2$, integration in $R$ gives
+\[
+ M_F(R,\eta)=M_F(0,\eta)+R\,\partial_R M_F(0,\eta)+T_F(R,\eta).
+\]
+The first two terms are bounded on every compact set of displacements, uniformly in $R$. Translation in $x$ accounts for all sites. Thus averaging \eqref{r:eq:exit} gives
+\[
+ e_*\av{S(R,\eta)}{|\eta|=r}
+       \ge \tfrac45\log(1/d)-(K+\tfrac45)\log(1/r)-O_b(1).
+\]
+Take $\alpha_q=2/(5K+4)$ and $c_q=2/(5e_*)$. The sum of the two $M_F$ is continuous subharmonic in $\eta$ on the plane. At the smallest allowed radius it exceeds $(3c_q/4)\log(1/d)$ somewhere for small $d$. The component of the open superlevel set through that point is unbounded by the maximum principle. Take a path in it until first exit from the unit disk. The same bounded initial terms give the asserted estimate there.
+\end{proof}
+
+One consequence uses only the circular means of the wall. Put
+\[
+ M(v)=\sum_{F=Z,W}\av{\log\|f_F(x+\ii v)\|}{x},
+                    \qquad v(x)=\Im s_0(x+\ii R).
+\]
+With $c'_q>0$ depending only on $q$ and a bounded error allowed to depend also on the fixed reduced pairs,
+\begin{equation}\label{r:eq:circle}
+       \av{M(v(x)+1)+M(v(x)-1)}{x}\ge c'_q\log(1/d)-O_b(1).
+\end{equation}
+Indeed take first $d$ so small that $d^{\alpha_q}\le1/2$, and integrate the bound over $1/2<|\eta|<1$, replacing $S$ by the sum of the $M_F$ at bounded cost. This sum is also bounded below uniformly on the rest of the rectangle $[-\pi,\pi]\times[-1,1]$ by $S\ge0$ and the initial terms. Its normalized integral on that rectangle equals $\tfrac12\int_{-1}^1\av{M(v(x)+t)}{x}\,\dd t$ by periodicity. Convexity of $M$ gives \eqref{r:eq:circle} for small $d$. For larger depths the right side is bounded above, and the affine lower support to the convex function $M$ at zero bounds the left side from below after averaging. Changing reduced pairs adds an affine function to $M$, with bounded phase mean since $\av{v(x)}{x}=R$.
+
+\section{Green functions and target exceptions}\label{r:sec:green}
+
+Here are common details for the counting results. In a rectangle or half disk $Q$ with pole $p$ use harmonic probability $\nu$ and Green function $G$ with singularity $\log(1/|y-p|)$. For a holomorphic projective map $A$ defined near $\overline Q$ let
+\[
+              T_Q(A)=\int_{\partial Q}\log\|a\|\,\dd\nu-\log\|a(p)\|
+\]
+using a nonvanishing holomorphic representative $a$ there. Such representatives exist by clearing poles, and the quantity is independent of the representative. For a meromorphic scalar function this equals $\pi^{-1}\int_Q G(A^\#)^2\,\dd A_{\rm plane}$.
+
+Let $P(c)$ be a holomorphic family of hyperplanes parametrized by a connected plane domain and spanning the dual space. Use local nonvanishing lifts. The Green-weighted count of $A\cdot P(c)=0$, with multiplicities, is at least
+\begin{equation}\label{r:eq:loss}
+ T_Q(A)-L_Q(A,c),\qquad
+ L_Q(A,c)=\int_{\partial Q}\log\frac{\|a\|\|P(c)\|}{|a\cdot P(c)|}\,\dd\nu .
+\end{equation}
+Indeed this is Jensen's formula after omitting a center term, which is nonnegative by the Cauchy--Schwarz inequality. Exclude the discrete set of center incidences. Boundary zeros are allowed by factoring them. The harmonic extension of a boundary log distance takes the log distance value at $p$, by approaching the boundary pole from outside along a supporting normal and using monotone convergence.
+
+For a compactly supported probability $\sigma$ in a parameter disk with logarithmic potential bounded above, the integral of $L_Q(A,c)$ against $\sigma$ is bounded uniformly in $Q,A$. We recall the argument of Lemma~\ref{q:lem:projective}. For a unit vector $v$ bound the integral of $-\log|v\cdot P(c)|$ above uniformly. Otherwise take a convergent sequence of such vectors. The limiting scalar is nontrivial by spanning. About its finitely many zeros on the support choose disjoint small disks with zero-free boundaries. The nearby scalars have factorizations into monic polynomials of fixed degree and units bounded below uniformly by the minimum principle. Each root costs at most a constant by the potential bound. On the remaining compact set use uniform convergence. This proves the assertion by Tonelli.
+
+Consequently for a fixed spanning family of hyperplanes, or for a fixed finite list of such families, for a sequence of these losses and summable positive coefficients the weighted sum of the losses is finite outside a Borel polar set. Indeed it is finite almost everywhere for each such probability. A nonpolar Borel failure set would contain a compact set supporting a finite-energy probability. Localize in one of countably many parameter disks. Restrict to a compact subset of positive measure on which the potential is bounded above, and normalize. The kernel is bounded below on the original compact set squared. Thus the new potential is bounded above on its support, and hence everywhere by comparison with a nearest point of the support, at extra cost $\log 2$. This is a contradiction.
+
+If the upper side lies at height $R$ and the pole at depth $O(\ell)$ below it, then outside $|y-p|<\ell/8$,
+\begin{equation}\label{r:eq:green}
+                     G(y)\le C(R-\Im y)/\ell .
+\end{equation}
+Compare with the half plane below the top and use the squared ratio of the distances to the reflected pole and to the pole.
+
+\section{A smaller weight}\label{sec:weight}
+
+For $d>0$ put $\mathsf w(d)=d/(1+|\log d|)$, and write
+\[
+ \mathcal F=(Z,W,Z',W',Z'',W'')
+\]
+with derivatives in the label.
+
+\begin{theorem}\label{r:thm:weight}
+Assume~\eqref{eq:standing}. Outside one polar set of $c\in\CC$, on every open arc $J$ of real phase and for every $0<d_0<\min(1,h)$,
+\[
+  \sum_{j=0}^{q-1}\sum_{F\in\mathcal F}\quad
+  \sum_{\substack{\Re y\bmod 2\pi\in J,\ 0<d(y)<d_0\\F(s_j(y))=c}}
+    \mathsf w(d(y))\ord_y(F(s_j)-c)=\infty .
+\]
+For the same arcs and cutoffs the sum over $j,F$ of the area integrals of $\mathsf w(d(y))[(F\circ s_j)^\#]^2$ on $\{\Re y\bmod 2\pi\in J,\ 0<d(y)<d_0\}$ also diverges.
+\end{theorem}
+
+The six functions need not take the value $c$ at the same phase.
+
+\begin{proof}[Proof of Theorem~\ref{r:thm:weight}]
+Choose $0<\ell<\min(1,h,d_0,|J|/3)$ and $x_0$ so $[x_0-\ell,x_0+\ell]\subset J$ on a lift. Write
+\[
+    n_k=2^k,\qquad d_k=e^{-3n_k},\qquad z_k=x_0+\ii(h-d_k),\qquad
+    Q_k=\{y:|y-z_k|<\ell,\ \Im y<\Im z_k\}.
+\]
+Use large $k$ with $d_k+\ell<d_0$. Take the pole $p_k=z_k-\ii\ell/2$. Choose $x_0$ so that the limiting pole $p$ has $D(p)\ne0$ for the denominator in \eqref{r:eq:poly}, now using reduced pairs for all six entries. Put $T_k=\sum_{j,F}T_{Q_k}(F\circ s_j)$. We claim
+\begin{equation}\label{r:eq:div}
+                            \sum_k T_k/n_k=\infty .
+\end{equation}
+By \eqref{r:eq:poly} the continuous nonnegative subharmonic function
+\[
+                              U_1(y)=\max_j\log^+ |s_j'(y)|
+\]
+is bounded above by
+\[
+       C+\tfrac14\left(\sum_{j,F} m_{jF}\log\|f_F(s_j(y))\|-\log|D(y)|\right).
+\]
+Indeed for the numerator use the polynomial bound by the product of powers of the pair norms. The denominator has the same upper bound up to a constant, which treats the positive-part cutoff. Integrate, using the submean inequality for $\log|D|$. All pole terms are uniformly bounded as $p_k\to p$. Thus the positive harmonic majorant $H_k$ given by the boundary values $1+U_1$ has
+\[
+                          H_k(p_k)\le C(1+T_k).
+\]
+
+For $|x-x_0|<\ell/4$, the length of the set where $H_k(x+\ii(h-d_k-v))>\lambda$ for some $0<v<\ell/8$ is at most $C\ell H_k(p_k)/\lambda$. Here is a proof. Rescale to the lower unit half disk with pole $-\ii/2$. A conformal map to the unit disk taking the pole to zero is smooth with nonzero derivative on the compact central part of the diameter by reflection. The indicated vertical segments map into fixed nontangential regions at their respective endpoints. This follows near the diameter by the derivative bounds, and elsewhere by compactness. For a positive harmonic function on the disk the Poisson average in such a region is bounded by a constant times the supremum of centered boundary arc averages at its endpoint. Split the integral into arcs at doubling distances from that endpoint, starting at distance to the circle, and sum the geometric bounds for the Poisson kernel. The set of endpoints where that supremum exceeds $t$ has length at most a constant times total boundary mass divided by $t$, by selecting disjoint arcs whose fivefold enlargements cover the set. Total mass in normalized measure is the value at zero. The boundary change of variables on the central part has bounded distortion, proving the estimate.
+
+If the series in \eqref{r:eq:div} converged, the lengths of the exceptional sets for $\lambda=n_k/2$ would be summable. Outside a null set, eventually for all $k$ on the vertical segment of depths
+\[
+                             e^{-2n_k}\le d(y)\le e^{-n_k}
+\]
+we would have $|s_j'(y)|\le e^{n_k/2}$ for every site. Indeed these segments lie below the top by less than $\ell/8$ for large $k$. The variation in each block is at most $e^{-n_k/2}$. The blocks meet end to end, so on almost every such vertical radius the entire tuple has finite limits. This contradicts \eqref{r:eq:escape} and proves \eqref{r:eq:div}.
+
+Use \eqref{r:eq:loss} with $A=F\circ s_j$, the linear forms $(1,-c)$ on pairs and coefficients $1/n_k$. These maps are not constant, because a nonconstant periodic meromorphic function has nonconstant first and second derivatives. Omit their countably many finite values at $p_k,p$. Outside a polar set, \eqref{r:eq:div} implies that the sum of the Green-weighted counts over the six entries, all sites and all $k$, with additional factors $1/n_k$, diverges. Denote the Green function for $Q_k$ by $G_k$.
+
+In the disk of radius $\ell/8$ about $p_k$ the contributions are bounded uniformly for each retained $c$ for all large $k$. Indeed the maps are meromorphic on a fixed compact neighborhood of these disks and $A(p)\ne c$, so the finitely many $c$-points there stay away from the moving poles. The same uniform bound holds for spherical area there by smoothness and integrability of the Green singularity. These terms are summable with weights $1/n_k$.
+
+Elsewhere the Green function is bounded above by $C d(y)/\ell$ by comparison with the half-plane below the diameter, using the logarithm of the ratio of the distances to the reflected pole and to the pole. Membership in $Q_k$ requires $d(y)>d_k$, hence $3n_k>\log(1/d(y))$. Thus
+\[
+     \sum_{\substack{k:\ y\in Q_k\\ |y-p_k|\ge\ell/8}}
+              G_k(y)/n_k \ \le\ C_\ell\,\frac{d(y)}{1+\log(1/d(y))}
+\]
+by the geometric series. This proves the asserted divergence for the given arc and depth cutoff. The identical bound applied to the Green formula in \eqref{r:eq:div} proves the weighted area assertion. Choose a countable basis of arcs and rational cutoffs tending to zero. Countable unions of polar Borel sets are polar by restriction of finite-energy probabilities. This gives the required common exceptional set.
+\end{proof}
+
+\section{Chords over the whole cycle}\label{sec:chords}
+
+\begin{theorem}\label{r:thm:chord}
+Assume~\eqref{eq:standing}, and suppose in addition that there is a finite constant $C$ such that for every label $u\in\CC$
+\begin{equation}\label{r:eq:growth}
+            \log(1+Z^\#(u)+W^\#(u))\le C(1+|\Im u|).
+\end{equation}
+Outside one polar set of $c\in\CC^\times$, simultaneously for all open arcs $J$ and all $0<R_0<h$,
+\[
+             \liminf_{R\uparrow h}\frac{\sum_{j=0}^{q-1}N_j(c)}{\log(1/(h-R))}
+                             \ge a_b |J|
+\]
+for a constant $a_b>0$ independent of $c,J,R_0$. It may depend on $C$.
+\end{theorem}
+
+The count concerns chords through a prescribed point. The designated impact can have a different label. In Theorem~\ref{q:thm:counts} the count diverges for each single chord on every arc without~\eqref{r:eq:growth}, and Theorem~\ref{s:th:labels} gives a rate for it. The logarithmic bound here uses the sum over the cycle.
+
+\begin{proof}[Proof of Theorem~\ref{r:thm:chord}]
+Use the pairs and denominator of Lemma~\ref{r:lem:exit}. For each $y$ with $0<\Im y<h$ put
+\[
+        r=\exp\left[-C_1\left(1+\sum_j|\Im s_j(y)|\right)\right]
+\]
+for a large enough constant depending on \eqref{r:eq:growth}. Then $r F^\#\le1$ throughout each disk of radius $r$ around $s_j(y)$ for $F=Z,W$. Thus $H_{jF}$ exceeds the central log norm by at most a constant by the circle formula. From \eqref{r:eq:exit},
+\begin{equation}\label{r:eq:unshift}
+ \tfrac45\log(1/d(y))\le\sum_{j,F} e_{jF}\log\|f_F(s_j(y))\|-\log |D(y)|
+                        + C_2\Big(1+\sum_j|\Im s_j(y)|\Big).
+\end{equation}
+Write $g_j=\exp(\ii s_j)$. Work first on an unwrapped phase interval $J_0$ of width $\ell<\min(1,h)$, with bottom $h-\ell$ and top $R$. Let $y_*$ be an interior point of horizontal coordinate within $\ell/8$ of the middle and imaginary coordinate within $\ell/8$ of $h-\ell/2$. Choose it with $D(y_*)\ne0$, with adjacent lines distinct, with both isotropic coordinates finite at all sites and with both projections of the intersection point of adjacent lines determinate. This is possible by the real chart and analytic continuation. Take $d=h-R<\ell/8$ throughout. Use harmonic probability $\omega_R$ from $y_*$ and Green function $G_R$ with pole $y_*$ and singularity $\log(1/|y-y_*|)$ for this rectangle.
+
+The top side has harmonic probability at least an absolute $c>0$. Indeed in coordinates $(u,v)$ from the lower left corner compare its harmonic measure to
+\[
+           \sin(\pi u/\ell)\sinh(\pi v/\ell)/\sinh(\pi).
+\]
+This harmonic function vanishes on the other three sides and is at most one on the top. Throughout the boundary $-\log(h-\Im y)\ge0$. Thus integrating \eqref{r:eq:unshift} over the whole boundary yields at least $c'\log(1/d)$ on the left. On the right $\int\log|D|\,d\omega_R\ge\log|D(y_*)|$. Boundary logarithms of holomorphic zeros are integrable, or one may decrease smooth subharmonic regularizations to the logarithm.
+
+Abbreviate the characteristic on this rectangle to $T_R$. For $F=Z,W$ we have
+\[
+        T_R(F(s_j))\le T_R(B_{j-1})+T_R(B_j)+O_{J_0}(1).
+\]
+Indeed the cross product of the lines gives the point, from which a fixed linear projection gives the pair. The resulting pair is the reduced pair times a holomorphic scalar nonzero at $y_*$. Apply the norm bound, and the submean inequality to its log modulus. All center costs are fixed as $R$ varies.
+
+Moreover
+\[
+                  \int|\Im s_j|\,d\omega_R\le 2T_R(B_j)+O_{J_0}(1).
+\]
+To see this average Jensen for $g_j-c$ over area probability on a small compact label disk in $\mathbb C^\times$ avoiding $g_j(y_*)$ and the zeros of $B_j(y_*)\cdot\gamma(c)$. Its logarithmic average at $z$ is $\log^+|z|+O_{J_0}(1)$. Every interior visit to $c$ costs at least the same multiplicity of incidence with $\gamma(c)$ by subtracting in the holomorphic incidence identity. The Green-weighted incidence count is bounded above by $T_R(B_j)+O_{J_0}(1)$ uniformly on that disk by Jensen, using a bounded local lift of $\gamma$ and center nonvanishing. Thus $\int\log^+|g_j|\,d\omega_R\le T_R(B_j)+O_{J_0}(1)$. Use $\log^+|g_j|=(-\Im s_j)^+$ and the harmonic mean of $\Im s_j$. This proves the estimate.
+Together with \eqref{r:eq:unshift}, these estimates give
+\[
+                     \sum_j T_R(B_j)\ge c_b\log(1/d)-O_{J_0}(1).
+\]
+Only the additive error depends on $J_0$ and the chosen pole.
+
+Take $d_n=e^{-n^2}$ and $R_n=h-d_n$. Apply \eqref{r:eq:loss} to the family of pencils defined by $\gamma(c)$, which spans since the wall lies on no line. Exclude its incidences at the pole. Outside a polar set the sum of the boundary losses with weights $1/n^2$ is finite, so the loss at stage $n$ is $o(n^2)$. How fast this $o(n^2)$ is may depend on the fixed label and on $J_0$. Only the leading constant is uniform. The summed Green count is at least $c_b n^2-o(n^2)$. Outside the disk of radius $\ell/8$ about $y_*$ use \eqref{r:eq:green} with top $R_n$. Inside that disk, for every retained target there are only finitely many incidences in a fixed compact set, none of them at the pole, and their Green costs stay bounded by the same half-plane comparison for each fixed zero. Thus the truncated linear weight count over $J_0$ with its indicated bottom is at least $c''_b\ell n^2-o_{J_0}(n^2)$ at $R_n$. It increases with $R$, and $(n+1)^2/n^2\to1$. This proves the bound for this $J_0$ and bottom.
+
+Use all intervals $J_0$ with rational endpoints in a fixed lift of the phase line, allowing translates and taking $\ell<\min(1,h)$. Discard the countable union of the polar sets. Every open arc $J$ contains finitely many disjoint such intervals of total length arbitrarily near its length and of widths smaller than $h-R_0$. Their counts add and are bounded by the count in the theorem. This proves the simultaneous form.
+\end{proof}
+
+\section{A superharmonic comparison}\label{s:sec:exit}
+
+In this section and the next three we assume~\eqref{eq:standing}. Sections~\ref{s:sec:exit}--\ref{sec:labelcounts} prove Theorem~\ref{s:th:labels}. The letter $\kappa\ge1$ always denotes a height in the label. For $F=Z,W$ keep the reduced pair $f_F$ of periodic entire functions from Section~\ref{sec:exit}, and put $\phi_F=\log\|f_F\|$ with the Euclidean norm.
+
+The function $\mathcal E$ of~\eqref{eq:wallarea} is continuous and strictly increasing, and $\mathcal E(\kappa)/\kappa\to\infty$. Indeed at least one of the two functions $Z,W$ has an essential singularity at an end in the exponential label. Otherwise both would be rational in the exponential label and algebraically dependent. Great Picard and change of variables with multiplicity give infinite total spherical area.
+
+\subsection{Time to exit with circle means}
+In this notation Lemma~\ref{r:lem:exit} says that for $0<\Im y<h$ and $0<\delta\le1$
+\begin{equation}\label{s:eq:exit}
+ \frac45\log\frac1{d(y)}
+ \le \sum_{j,F} e_{jF}\int_0^{2\pi}\phi_F(s_j(y)+\delta e^{\ii\theta})
+                          \frac{\dd\theta}{2\pi}
+ -\log|D(y)|+(K+4/5)\log(1/\delta)+O_b(1).
+\end{equation}
+At a zero of $D$ use $+\infty$. Constants subscripted $b$ may include the fixed chart, wall and choice of pairs. The numbers $e_{jF}$ and $K$ are fixed in terms of $q$ alone, for any one choice of the degrees in Section~\ref{sec:exit}. Put
+\begin{equation}\label{eq:Cq}
+ C_q=1000\Big(1+4\sum_{j,F}e_{jF}\Big).
+\end{equation}
+We use~\eqref{s:eq:exit} first with $\delta=1$ and later with a radius chosen at a label height cutoff.
+
+\subsection{Harmonic extensions}
+
+Let $h_{F,\kappa}$ be the harmonic extension of the values of $\phi_F$ on the two circles of the compact label cylinder $|\Im u|\le \kappa+1$. It dominates $\phi_F$. Write $M_F(v)$ for the horizontal mean of $\phi_F$ at height $v$ and $M=M_Z+M_W$. Since $\Delta\phi_F=2(F^\#)^2$, integration gives
+\begin{equation}\label{s:eq:mean}
+                   \mathcal E(\kappa)=M(\kappa+1)+M(-\kappa-1)-2M(0).
+\end{equation}
+At each fixed label $w$, as $\kappa\to\infty$,
+\begin{equation}\label{s:eq:majorant}
+                      h_{F,\kappa}(w)\le 4\mathcal E(\kappa)+O_w(1).
+\end{equation}
+Indeed the horizontal mean of $h_{F,\kappa}$ is the affine interpolant of the two endpoint means. Subtract the tangent at zero of the convex $M_F$ from both functions of height. The adjusted $M_F$ is nonnegative and the sum of its endpoint values is at most $\mathcal E(\kappa)$ by \eqref{s:eq:mean}. Thus the horizontal mean of the nonnegative $h_{F,\kappa}-\phi_F$ is at most $\mathcal E(\kappa)$ everywhere. Its integral over the unit disk centered at $w$ is at most $4\pi \mathcal E(\kappa)$ since the disk width is less than one period. Use the area mean value property for $h_{F,\kappa}$ and the fixed disk integral of $\phi_F$.
+
+\subsection{A comparison on a phase rectangle}
+
+Fix an interval of rational endpoints in a lift of $J$, of width $\ell<\min(1,h-R_0)$. Take the rectangle $Q$ above it with bottom $h-\ell$, top $R$ and $0<h-R<\ell/8$. Fix a generic pole $y_*$ with horizontal distance less than $\ell/8$ from the middle and vertical distance less than $\ell/8$ from $h-\ell/2$. Use $D(y_*)\ne0$ and avoid the discrete zero sets of the finitely many nontrivial analytic tests specified below. All choices of pole are made independently of $R$, the label height cutoff and the final target. Errors denoted $O_{y_*}(1)$ may depend on the chart, choices of pairs, fixed interval, pole and auxiliary target disks but are uniform in these varying parameters. Write $\omega$ for harmonic probability from $y_*$ and $H_{I_*}$ for the harmonic extension in $Q$ of $\sum_{j\in {I_*}}|\Im s_j|$ on its boundary. It dominates this sum inside. In coordinates $(x,z)$ measured from the lower left corner put
+\[
+                  P(x,z)=\sin(\pi x/\ell)\sinh(\pi z/\ell)/\sinh\pi.
+\]
+This harmonic function vanishes on the sides and bottom, lies in $[0,1]$ and has $P(y_*)\ge1/32$.
+
+First take ${I_*}$ to be the whole cycle, $\kappa=\tau_0(L)$. In $Q$ use the component containing $y_*$ of the set where $|\Im s_j|<\kappa$ for all $j$. This exists for large $L$. On its closure the function
+\[
+                 U=\sum_{j,F}e_{jF}h_{F,\kappa}(s_j)-\log|D|+C_b
+\]
+satisfies
+\begin{equation}\label{s:eq:U}
+                         U(y)\ge\tfrac45\log(1/d(y))\ge0.
+\end{equation}
+Indeed the circles of radius one in \eqref{s:eq:exit} lie in the closed label cylinder. Apply harmonic majorization and the circle mean value property, taking $C_b$ sufficiently large. The function $U$ is superharmonic since the $s_j$ are holomorphic. On the component we have
+\begin{equation}\label{s:eq:stop}
+                         U+\tfrac45 L H_{I_*}/\kappa\ge\tfrac45 L P.
+\end{equation}
+On the original top use \eqref{s:eq:U}, and on the vertical sides and bottom use nonnegativity. At a boundary point inside $Q$ at least one absolute imaginary label reaches $\kappa$, so $H_{I_*}\ge \kappa$. Superharmonic comparison applies on this bounded open set with the indicated lower boundary limits, including $+\infty$ at zeros of $D$. No boundary smoothness of the component is needed.
+
+At $y_*$, \eqref{s:eq:inverse} and \eqref{s:eq:majorant} give $U(y_*)\le L/1000+O_{y_*}(1)$. Hence for large $L$,
+\begin{equation}\label{s:eq:H}
+                H_{I_*}(y_*)=\sum_{j\in {I_*}}\int_{\partial Q}|\Im s_j|\,\dd\omega
+                                      \ge \kappa/64.
+\end{equation}
+The threshold for $L$ can depend on the rectangle and pole.
+
+\section{Completion of a reflection triple}\label{sec:triple}
+
+To obtain \eqref{s:eq:H} for pairs we compare different labels at different heights. The following estimate works when either the middle or one of the endpoints of the triple is missing.
+
+\begin{lemma}\label{s:lem:triple}
+Fix two of three consecutive indices, called the known sites, and let $j$ be the remaining one. Fix $y_*$ as in Section~\ref{s:sec:exit}, avoiding the discrete exceptions in the proof. For all sufficiently large $\kappa$, the open subset of $|\Im y|<h$ where both known absolute imaginary labels are less than $\kappa+1$ contains $y_*$. On this open set there is a function $\Xi$, superharmonic on each component, satisfying
+\[
+       \Xi\ge |\Im s_j|\quad\text{where both known heights are at most } \kappa,
+       \qquad \Xi(y_*)\le80 \mathcal E(\kappa)+O_{y_*}(1).
+\]
+\end{lemma}
+\begin{proof}
+Use the consecutive labels in their natural order, with the central entry unmarked. The reflection identity reads
+\[
+            (Z_- -Z)(Z_+ -Z)(W')^2
+                -(W_- -W)(W_+ -W)(Z')^2=0
+\]
+with primes at the middle site. Clear using $b_Zb_W$ at each endpoint and $b_Z^4b_W^4$ at the middle, using the derivative pairs in Section~\ref{sec:exit}. Explicitly, write $n_F=a_F'b_F-a_Fb_F'$ at the middle site and mark the endpoint pairs by $\pm$. The cleared expression is
+\[
+ b_W^-b_W^+b_Z^2n_W^2\prod_{\pm}(a_Z^{\pm}b_Z-a_Zb_Z^{\pm})
+   -b_Z^-b_Z^+b_W^2n_Z^2\prod_{\pm}(a_W^{\pm}b_W-a_Wb_W^{\pm}),
+\]
+of degree one in each endpoint pair and, counting $n_F$ twice, of degree four in each middle pair. This is a holomorphic identity by continuation from real phases. Write $R_c(y)$ for the cleared expression with $g_j(y)$ replaced by $c\in\CC^\times$, using periodicity.
+
+We take $y_*$ with $R_c(y_*)$ nontrivial in $c$. For a missing endpoint the derivative in that label is nonzero on the real orbit by transversality \cite[\S6.1]{Heights}. For a missing middle site, fix the two distinct real endpoints. As the middle point moves on the real oval towards the first endpoint, the chord to that endpoint tends to the tangent, and the other chord tends to a transverse line by strict convexity. This gives nonvanishing before arrival, as in the proof of Theorem~\ref{q:thm:angle}. In each case a fixed test value of $c$ therefore excludes only a discrete set of phases. Choose a small closed disk in the punctured plane on which $R_c(y_*)\ne0$ and $c\ne g_j(y_*)$ throughout. Write $\sigma$ for normalized area there.
+
+For a known site $l$ put $m_l=1$ at an endpoint and $m_l=4$ in the middle. Set
+\[
+                       J_1(y)=\sum_{l\ \mathrm{known},F}m_l h_{F,\kappa}(s_l(y)).
+\]
+When both known heights are at most $\kappa$, $|R_c|\le C_\sigma\exp J_1$ on the parameter disk. Indeed on the unit disks at the known labels multiply each pair by a holomorphic unit with log modulus $-h_{F,\kappa}$. The new norms are at most one, and their derivatives at the centers are bounded by Cauchy. The derivative numerators scale by the square of the unit and the cleared equation scales with precisely the stated degrees. All entries from the parameter disk are bounded.
+
+Since $R_{g_j(y)}(y)=0$, the quotient $Q_c(y)=R_c(y)/(g_j(y)-c)$ is jointly holomorphic after filling by a difference quotient. Put
+\[
+        \Xi(y)=2\left(J_1(y)-\int\log|Q_c(y)|\,\dd\sigma(c)+C_\sigma'\right)
+                                                    +\Im s_j(y).
+\]
+The integral is subharmonic in $y$. The integrands are locally bounded above uniformly in $c$, so reverse Fatou gives upper semicontinuity and integration gives the submean inequality. The value at $y_*$ is finite, and the integral is defined on the connected phase strip. Thus $\Xi$ is superharmonic, with possible value $+\infty$. Since
+\[
+     \int\log|z-c|\,\dd\sigma(c)=\log^+|z|+O_\sigma(1),
+              \qquad 2\log^+|g_j|+\Im s_j=|\Im s_j|,
+\]
+the bound on $R_c$ gives the required majorization with a fixed $C_\sigma'$. Finally \eqref{s:eq:majorant} and $\sum_l m_l\le5$ yield the stated upper bound at $y_*$.
+\end{proof}
+
+Start with the two sites in ${I_*}$ at layer zero. For cyclic distance two first add the intervening site as layer one, choosing either such site for opposite indices of a four-cycle. From the resulting consecutive block, or the original adjacent pair, adjoin both exterior sites in each successive layer until the cycle is covered. Adjoin a repeated site just once. Each new site completes a triple with two earlier sites. The final layer is $r$ in Theorem~\ref{s:th:labels}.
+
+Write $\kappa=\tau_r(L)$, $\kappa_a=\mathcal D^{\circ a}(\kappa)$ and let $a(j)$ be the layer of $j$. Use the component containing $y_*$ of the region in $Q$ where $|\Im s_j|<\kappa_{a(j)}$ for every $j$. Take $U$ in \eqref{s:eq:U} with common cutoff $\kappa_r$. For each $j\notin {I_*}$ use $\Xi^{(j)}$ of Lemma~\ref{s:lem:triple} with parameter $\kappa_{a(j)-1}$ and its two earlier sites. Both earlier labels are within that cutoff on the closure. As in \eqref{s:eq:stop},
+\[
+            U+\tfrac45 L\left(\frac{H_{I_*}}{\kappa}
+                  +\sum_{j\notin {I_*}}\frac{\Xi^{(j)}}{\kappa_{a(j)}}\right)
+                                  \ge \tfrac45 L P .
+\]
+Indeed on every interior boundary at least one term in parentheses is at least one, and all are nonnegative. Now $U(y_*)\le L/1000+O_{y_*}(1)$ and the sum in parentheses excluding $H_{I_*}/\kappa$ is at most $80/10^6+o(1)$ there. Since $P(y_*)\ge1/32$, division by $\tfrac45L$ gives $H_{I_*}(y_*)/\kappa\ge\tfrac1{32}-\tfrac5{4000}-\tfrac{80}{10^6}-o(1)$. This proves \eqref{s:eq:H} also for both types of pairs.
+
+\section{From the label height to the individual counts}\label{sec:labelcounts}
+
+For a holomorphic projective curve $A$ on a neighborhood of $\overline Q$, with a nonvanishing holomorphic lift $a$, write
+\[
+              T_Q(A)=\int_{\partial Q}\log\|a\|\,\dd\omega
+                                   -\log\|a(y_*)\|.
+\]
+The definition is independent of lift. For a scalar meromorphic function use a reduced pair. We use the Green function $G_Q(y,y_*)$ with singularity $\log(1/|y-y_*|)$.
+
+Here is the counting argument of Sections~\ref{r:sec:green} and~\ref{sec:chords}. Suppose $A_i$ are finitely many fixed projective curves and the holomorphic family of hyperplanes $P_i(c)$ for each spans the dual on the connected parameter domain. Use local lifts. Suppose for a continuous strictly increasing unbounded rate $f$ and each test interval as above
+\begin{equation}\label{s:eq:Tgoal}
+                    \sum_i T_Q(A_i)\ge a_* f(L)
+\end{equation}
+for all sufficiently large $L$, with a coefficient independent of interval and pole. The summed Green count at $c$ is at least the left side less
+\[
+             \sum_i\int_{\partial Q}\log
+                      \frac{\|a_i\|\|P_i(c)\|}{|a_i\cdot P_i(c)|}\,\dd\omega
+\]
+by Jensen, off the discrete center incidences. At $f(L_n)=n^2$ these losses are $o(n^2)$ outside a polar set. Indeed Section~\ref{r:sec:green} gives finiteness of the sum of the losses with weights $1/n^2$ by integration against probabilities with bounded logarithmic potential. Spanning is essential for that estimate.
+
+Inside the disk of radius $\ell/8$ about $y_*$ the Green count is bounded for each retained $c$, by a constant that may depend on the pole and on $c$. The disk is in a fixed compact region away from the upper row, and the Green function is bounded above at each of the finitely many zeros there by comparison with the half plane. Outside that disk $G_Q(y,y_*)\le128(R-\Im y)/\ell$ by the same comparison. Thus on the test interval the lower limit of the summed linear-weight count divided by $f$ is at least $a_*\ell/128$. Monotonicity gives the interpolation from $n^2$ to $(n+1)^2$. Use all intervals with rational endpoints and width less than $\min(1,h)$, fix one pole for each, and take the union of the polar exceptions. Disjoint intervals inside $J$ of total length arbitrarily close to $|J|$, with all bottoms higher than $R_0$, give the result on $J$.
+
+\begin{proof}[Proof of Theorem~\ref{s:th:labels}]
+Since $\log\|(1,g_j)\|=(-\Im s_j)^++O(1)$ and $\Im s_j$ is harmonic,
+\[
+           \sum_{j\in {I_*}}T_Q(g_j)=H_{I_*}(y_*)/2+O_{y_*}(1).
+\]
+Use \eqref{s:eq:H} and \eqref{s:eq:Tgoal} with the linear forms testing $g_j=c$.
+
+For each of the two endpoints $j=i,i+1$,
+\begin{equation}\label{s:eq:line}
+            \int_{\partial Q}|\Im s_j|\,\dd\omega
+                                  \le 2T_Q(B_i)+O_{y_*}(1).
+\end{equation}
+Indeed every visit to $c$ supplies at least its multiplicity of incidence with $\gamma(c)$ by subtraction in the holomorphic incidence identity. Take a small closed disk of targets avoiding the center value of $g_j$ and incidences with $B_i(y_*)$. The Green incidence count there is at most $T_Q(B_i)+O_{y_*}(1)$ uniformly by Jensen. Average Jensen for $g_j-c$ with respect to normalized area on that disk, using the logarithmic integral in Lemma~\ref{s:lem:triple}. This bounds the boundary integral of $(-\Im s_j)^+$ by $T_Q(B_i)+O_{y_*}(1)$. Harmonicity gives \eqref{s:eq:line}. With ${I_*}=\{i,i+1\}$, \eqref{s:eq:H} now proves \eqref{s:eq:Tgoal} for $B_i$. The pencil given by $\gamma(c)$ spans since the oval lies on no line.
+\end{proof}
+
+\begin{remark}
+The exceptions can be combined over Theorem~\ref{s:th:labels}, Theorem~\ref{s:th:chords} below and all rational steps of finite height in the chart. For any of the stated rates $f$, under the same hypotheses and with the same index set and exceptional set, replacing $R-\Im y$ in the corresponding count by
+\[
+                         d(y)/f(\log(1/d(y)))
+\]
+gives an infinite sum over every sufficiently thin open strip up to the top on the same arc. Indeed a finite sum would dominate the terms of the normalized truncated count by monotonicity, and each tends to zero.
+\end{remark}
+
+\section{A second factor for the chords of the full cycle}\label{sec:second}
+
+Write $\Theta(u)=\pi^{-1}\big((Z^\#)^2+(W^\#)^2\big)(u)$ for the spherical density in~\eqref{eq:wallarea}.
+
+Let $\epsilon=10^{-5}/q$. For $\kappa\ge1$ define
+\[
+ \begin{aligned}
+ \mathcal A(\kappa)&=\int_{|\Im u|\le\epsilon \kappa}\min(\Theta(u),e^{\epsilon \kappa})\,\dd A(u),\\
+ \mathcal G(\kappa)&=1+\max_{|\Im u|\le \kappa+1}\log(1+Z^\#(u)+W^\#(u)).
+ \end{aligned}
+\]
+Again use one period. $\mathcal A$ is positive and tends to infinity by monotone convergence. Both functions are continuous nondecreasing. For large $L$ define $\kappa=\eta(L)$ uniquely by
+\[
+                 L=1000(1+K)\mathcal G(\kappa)+\kappa(1+\mathcal A(\kappa)).
+\]
+
+\begin{theorem}\label{s:th:chords}
+Assume~\eqref{eq:standing}. Outside one polar exception, simultaneously for all $J$ and $R_0$,
+\[
+ \liminf_{R\uparrow h}
+ \frac{\sum_j N_j(c)}
+ {\max\{\tau_0(L) \mathcal A(\tau_0(L)),\,\eta(L)\mathcal A(\eta(L))\}}\ge a_q|J|
+\]
+with $a_q>0$ depending only on $q$. In particular the denominator can be replaced by $L$ with a positive coefficient depending on the wall and $q$ if either $\mathcal E(\kappa)=O(\kappa \mathcal A(\kappa))$ or $\mathcal G(\kappa)=O(\kappa \mathcal A(\kappa))$.
+\end{theorem}
+
+We use ${I_*}$ equal to the full cycle and put
+\[
+     \mathcal T=\sum_{j=0}^{q-1} T_Q(B_j),\qquad
+     S_j=T_Q(Z(s_j))+T_Q(W(s_j)).
+\]
+All these characteristics are nonnegative by the submean inequality. Intersecting adjacent lines and projecting onto each coordinate gives
+\begin{equation}\label{s:eq:S}
+                     \sum_j S_j\le4\mathcal T+O_{y_*}(1).
+\end{equation}
+Choose the pole with finite positions and determinate intersections and projections. These requirements hold on real orbits and each excludes at most a discrete set in phase. Each projected pair is bilinear in the two line lifts, and removing a common holomorphic factor costs at most a fixed center constant by the submean inequality for its log modulus, as in Section~\ref{sec:chords}. One may take the line lifts on the full simply connected strip by clearing poles.
+
+\begin{lemma}\label{s:lem:potential}
+With ${I_*}$ the whole cycle, the following estimate holds for all sufficiently large $\kappa$ and all test rectangles with the fixed interval and pole, uniformly in $R$.
+\[
+           H_{I_*}(y_*)\le \frac{8\mathcal T+O_{y_*}(1)}{\mathcal A(\kappa)}
+                               +3q\epsilon \kappa+O_{y_*}(1).
+\]
+\end{lemma}
+\begin{proof}
+Take $\kappa$ so large that $\mathcal A(\kappa)\ge1$. Divide the truncated density defining $\mathcal A(\kappa)$ by $\mathcal A(\kappa)$ to obtain a probability $\nu$ on the cylinder. Its density is at most $e^{\epsilon \kappa}$ for large $\kappa$. Put
+\[
+                  \Psi(u)=\int\log|2\sin((u-w)/2)|\,\dd\nu(w).
+\]
+Local logarithmic integrability and the bounded density give continuity. We have $\Delta \Psi=2\pi\nu$ and, writing $v=\Im u$,
+\[
+               |v|/2-\epsilon \kappa-O(1)\le \Psi(u)
+                          \le |v|/2+\epsilon \kappa/2+\log 2.
+\]
+Indeed the kernel equals $|\Im(u-w)|/2$ plus the logarithm of
+$|1-\exp(-|\Im(u-w)|+\ii\Re(u-w))|$. The latter logarithm lies between $-C-\log^+(1/\operatorname{dist}(u,w))$ and $\log2$, with cylinder distance. The integral of the positive logarithm of inverse distance is at most
+\[
+               \int_0^\infty\min(1,\pi e^{\epsilon \kappa-2z})\,\dd z
+                              \le \epsilon \kappa/2+C.
+\]
+Also $|\Im w|\le\epsilon \kappa$ on the support.
+
+The function $\phi_Z+\phi_W-\mathcal A(\kappa)\Psi$ is subharmonic since $\mathcal A(\kappa)\nu\le\Theta\,\dd A$. Compose with $s_j$ and use the submean inequality and the two bounds on $\Psi$ to obtain
+\[
+              \int_{\partial Q}|\Im s_j|\,\dd\omega
+                        \le 2S_j/\mathcal A(\kappa)+3\epsilon \kappa+|\Im s_j(y_*)|+O(1).
+\]
+Sum and use \eqref{s:eq:S}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{s:th:chords}]
+For $\kappa=\tau_0(L)$ use \eqref{s:eq:H} and Lemma~\ref{s:lem:potential}. Since $3q\epsilon<1/128$, we have $\mathcal T\ge c \kappa \mathcal A(\kappa)$ with absolute $c>0$ for large $L$.
+
+For $\kappa=\eta(L)$ return to the component in Section~\ref{s:sec:exit} with all label heights below $\kappa$. Let $H_{jF}$ be the harmonic extension in $Q$ of the values of $\phi_F(s_j)$ on $\partial Q$. This time use
+\[
+             U=\sum_{j,F}e_{jF}H_{jF}-\log|D|+(K+4/5)\mathcal G(\kappa)+C_b.
+\]
+To see \eqref{s:eq:U}, take $\delta=e^{-\mathcal G(\kappa)}$ in \eqref{s:eq:exit}. On each label disk of that radius about the site in question $\delta F^\#\le1$. The circle mean of $\phi_F$ exceeds its central value by at most an absolute constant, by the disk Green formula with $\Delta\phi_F=2(F^\#)^2$. The central value is at most $H_{jF}$ by subharmonicity. Thus \eqref{s:eq:U} holds on the closure and \eqref{s:eq:stop} applies.
+
+Now \eqref{s:eq:S} gives $U(y_*)\le C'_q\mathcal T+L/1000+O_{y_*}(1)$. Inserting this and Lemma~\ref{s:lem:potential} into \eqref{s:eq:stop}, dividing by $L$ and using $\kappa \mathcal A(\kappa)\le L$ gives
+\[
+          1/40\le C''_q\,\mathcal T/(\kappa \mathcal A(\kappa))+1/1000+
+                              (4/5)3q\epsilon+o(1).
+\]
+This gives the second lower bound. Apply \eqref{s:eq:Tgoal} with the maximum of the two rates and the pencils given by $\gamma(c)$. Both sufficient conditions for logarithmic growth follow immediately from the definitions and $\mathcal A(\kappa)\to\infty$.
+\end{proof}
+
+\section{Mean growth at real steps}\label{sec:mean}
+
+In this section $b$ is any real step, rational or not, and $h_0$ is the height there. The upper estimate uses the spherical test of \cite[\S\S4.2--4.4]{Heights}, with shrinking margins and full Jensen weights.
+
+\begin{theorem}\label{r:thm:mean}
+Assume that the cover is the plane. Take any $b\in I\cap B$ of finite height $h_0=h(b)$. For each small $d>0$ choose $0<\rho_d<1$ with the step disk $|t-b|<\rho_d$ in $B$ and
+\[
+                        h(t)>h_0-d/2\quad (|t-b|<\rho_d).
+\]
+Such radii always exist by lower semicontinuity. Then
+\[
+ \frac1{2\pi}\int_0^{2\pi}|\Im s(x+\ii(h_0-d),b)|\,dx
+                             =o\big(\log(1/d)+\log(1/\rho_d)\big).
+\]
+For length-almost every real $b$ in $B$ the height is finite and one can take $\rho_d=d^2$, so the mean is $o(\log(1/d))$. The conclusion $o(\log(1/d))$ holds at every real $b$ of finite height satisfying $h(t)\ge h(b)-C_b|t-b|^\delta$ for some $\delta>0$ and all complex $t$ near $b$. At every finite-height rational rotation the mean tends to infinity by \cite[Theorem~1.3]{Heights}.
+\end{theorem}
+
+\begin{proof}
+Write $R=h_0-d$ and $L_*=1+\log(1/d)+\log(1/\rho_d)$. By shrinking $\rho_d$ to $\min(\rho_d,d/100)$ one loses at most a fixed factor in $L_*$. Use the nonrational meromorphic invariant $\varphi$ of \cite[\S4.2]{Heights}, which rests on \cite[Theorems~23.1 and~25.1]{Orbits}, expressed in the exponential label $w=e^{\ii u}$ as $\Phi(w)$. It has infinite spherical area with multiplicity on $\mathbb C^\times$. The two polynomial tests, one per sign, give nonzero polynomials in $\varphi(s)$ with periodic holomorphic coefficients in positive-order derivatives of $s(y,t)$ and $s(y\pm2t,t)$ and holomorphic step factors. Divide each whole vector by the maximal common power of $t-b$ on the basic collar before specializing. The normalized identities continue as in \cite[\S4.3]{Heights}. Choose a fixed $\xi$ with finite $\varphi(\xi)$ such that neither test at that value vanishes identically on the central slice. There are only finitely many forbidden finite target values.
+
+Here are the needed changes of margins to \cite[\S4.3]{Heights}. With $U=s-y$, let $M(x)$ for $0\le x\le1$ be the larger of two and the supremum of $|U|$ on the product
+\[
+     |t-b|\le(1+x)\rho_d/4,\qquad
+               0\le\Im y\le R+d(1+x)/8 ,
+\]
+including a fixed small lower collar. It is finite even at $x=1$. For $0<\delta<1-x$, in the step disk at parameter $x$ use the sign placing the shifted site no higher than $y$. At heights up to the phase ceiling for $x$ plus $\delta d/16$, the log positive part of the normalized test at $\varphi(\xi)$ is bounded by
+\[
+                        K_\delta=C_b(L_*+\log M(x+\delta)+\log(1/\delta)).
+\]
+Use Cauchy with phase margin $c\delta d$ and step margin $c\delta\rho_d$. For $|t-b|<c\delta\rho_d$, divide on the circle of twice that radius about $b$ and take the maximum inside. On this circle the translated site is displaced by at most a fixed multiple of the step margin, hence by at most that multiple of one hundredth of the phase margin since $\rho_d\le d/100$. This fits if $c$ is chosen small. Near the base use the basic strip.
+
+Two fixed basic rows free of zeros of these specialized tests at $b$ give bounded initial log means and slopes uniformly nearby. Periodic Jensen thus bounds visits to the fixed label class through the phase ceiling for $x$ plus $\delta d/32$ by $C_b K_\delta/(\delta d)$ per period. Each visit forces a zero of the chosen test. In a fixed sufficiently wide unwrapped rectangle of these heights the same bound holds with a larger constant. The argument using two omitted translates in \cite[\S4.3]{Heights} and vertical integration imply
+\[
+                     M(x)\le C_b(\delta d)^{-p_0}
+                           (L_*+\log M(x+\delta)+\log(1/\delta)).
+\]
+Indeed let $J_*\le C_bK_\delta/(\delta d)$ bound the number of visits in that rectangle and put $W_0=1+J_*+|\xi|+|s|$ at each center. One may choose omitted translates of $\xi$ with real parts in $[10W_0,30W_0]$ and $[-30W_0,-10W_0]$. Normalize them to zero and one. Such translates exist, since each interval has length $20W_0$, the translates have spacing $2\pi$, and at most $J_*$ of them are visited. The normalization places the center in a fixed compact subset of the twice punctured plane. Montel and Cauchy bound the derivative by a constant times $W_0$ divided by distance to the nearer horizontal edge. So the derivative of $\log W_0$ along a vertical segment is at most a constant divided by this distance, and its integral gives the stated power. The integral of the reciprocal distance is $O_b(1+\log(1/(\delta d)))$.
+
+With increments $\delta_j=c_0/(1+j)^2$ summing to less than one, $M(0)\le C_*d^{-p_0}L_*$ for a sufficiently large $C_*$ (increase $p_0$ to at least one). Otherwise at the successive parameters the bounds $C_*2^jd^{-p_0}L_*$ are all exceeded. Indeed inserting the next bound on the right costs at most $C_b(1+j)^{2p_0}d^{-p_0}(L_*+j+\log C_*)$, smaller than the current bound by the choice of $C_*$. This contradicts finiteness of $M(1)$. Cauchy once more through height $R$ on the central slice gives
+\[
+                           \log^+\|\widetilde A\|\le C_b L_*
+\]
+for the full normalized coefficient vector of one sign. Both signs work by reality of $b$. Use the spare $d/8$ and a step circle inside the quarter-radius disk.
+
+Write $g(y)=e^{\ii s(y,b)}$. For a function $F$ meromorphic on the strip write
+\[
+        N_F(R,c)=\sum_{0<\Im y<R,\ F(y)=c}
+                           (R-\Im y)\operatorname{ord}_y(F-c)
+\]
+per period for finite $c$. Let $\Omega$ be spherical area of total mass one. The argument of \cite[\S4.4]{Heights}, now using full weights instead of a uniform lower bound for the weights, gives
+\[
+                      \int N_{\Phi\circ g}(R,c)\,d\Omega(c)\le C_b L_* .
+\]
+Indeed homogenize the normalized test and evaluate at a unit representative of $c$. The spherical mean of the log modulus differs by a bounded constant from the logarithm of the coefficient norm, by factorization into linear forms and compactness. The horizontal means at two fixed negative basic rows are bounded on both sides after averaging, by choosing a nontrivial coefficient nonvanishing there. The initial averaged slope has a lower bound by the secant from the lower row. The top mean is bounded above using the coefficient bound. Periodic Jensen controls the weighted zeros from zero to $R$ by discarding the nonnegative contribution below zero. Only finitely many $c$ can give the zero function, and each finite $c$-point of the composition costs its multiplicity by subtracting polynomial evaluations. The spherical averaging is justified also at common coefficient zeros by local integrability of the logarithm of the coefficient norm.
+
+By the area formula, or by summing on injective charts of $\Phi$ off its critical set, the left side of the last display equals
+\[
+                         \int_{\mathbb C^\times} N_g(R,w)\,d\alpha(w),
+                           \qquad d\alpha=\Phi^*d\Omega .
+\]
+In fact at a regular value of $\Phi$ the count is exactly the sum of the counts for its preimages. Critical values and infinity form a null set and all terms are nonnegative.
+
+Fix a compact annulus $\mathcal K$ with $\alpha(\mathcal K)=A>0$. On $\mathcal K$ the probability $\nu=\alpha|_{\mathcal K}/A$ has bounded area density including at poles of $\Phi$ by using the reciprocal chart. Hence uniformly in $z$,
+\[
+                   \int\log|z-w|\,d\nu(w)=\log^+|z|+O_{\mathcal K}(1).
+\]
+Use local integrability of the logarithm on bounded disks, and factor out $z$ when large. Put $m_-(R)=\operatorname{mean}_x\log^+|g(x+\ii R)|$. The periodic Jensen formula averaged against this probability yields
+\[
+                         m_-(R)\le C_{\mathcal K,b}+\int N_g(R,w)\,d\nu(w).
+\]
+Indeed the two initial means at a fixed negative row and at zero are bounded by the potential estimate. Bound the initial right derivative at the negative row from above by the secant to zero and from below by the secant from a still lower row. The zeros through zero have bounded count uniformly over $\mathcal K$ by the argument principle on a compact basic collar and nonconstancy of $g$. If the fixed negative row has height $-r_0$, the interval of integration has length at most $h_0+r_0$. These give the constant above.
+
+Combining the two counts shows
+\[
+                            m_-(R)\le C_{\mathcal K,b}+\frac{C_b L_*}{A} .
+\]
+First take the limsup after division by $L_*$, then increase $\mathcal K$ to exhaust $\mathbb C^\times$. The constant $C_b$ is independent of $\mathcal K$ and $A\to\infty$. Thus $m_-(R)=o(L_*)$. The mean of $\Im s$ is $R$ by reality and periodicity of $U$, so the mean of $|\Im s|$ is $2m_-(R)+R$. This proves the mean bound.
+
+At length-almost every real $b$, the Riesz measure $\mu$ of the superharmonic height $h$ in \cite[Theorem~1.1]{Heights} has $\mu(D(b,r))=O_b(r)$ by differentiation with respect to length on the diameter. Indeed restrict $\mu$ to a compact subdisk of $B$, so that it is finite, and project it to the real coordinate. The disk $D(b,r)$ projects into an interval of length $2r$. Then exhaust $B$ by such subdisks. At any such point $h(b)$ is finite and
+\[
+                   h(b+\tau)\ge h(b)-C_b|\tau|\log(e/|\tau|)
+\]
+for all small $\tau$. Indeed in a local negative logarithmic potential representation the drop of the kernel is at most $\log(1+|\tau|/|w-b|)$. Integrate by dyadic shells. The inner part of radius $|\tau|$ costs $O_b(|\tau|)$ and each outer shell up to fixed radius costs the same bound. The harmonic part is smooth. Therefore $\rho_d=d^2$ works for all small $d$ at each such point. Likewise a power lower modulus permits a step radius which is a fixed power of $d$. This proves the remaining assertions.
+\end{proof}
+
+In particular if $h(b)-h(t)\le C_b|t-b|^\delta$ near a rational step $b$ with $\delta>0$, uniform escape in \cite[Theorem~1.3]{Heights} is compatible only with mean divergence slower than $\log(1/d)$. This does not give a bounded mean. No conclusion at an arbitrary prescribed rational step follows merely from the length-almost-everywhere argument.
+
+\section{Visits with small derivative}\label{t:sec:transfer}
+
+In this section and the next three we assume~\eqref{eq:standing} again and use the notation of Theorem~\ref{t:th:profile}.
+
+\subsection{Bounds from a product of strips and disks}
+
+Write $s(y)=s(y,b)$ and $g=e^{\ii s}$, and recall $U(y,t)=s(y,t)-y$. For all sufficiently small $d$, take $P=P(d)$ in \eqref{t:eq:disks} large enough that
+\begin{equation}\label{t:eq:P}
+\begin{aligned}
+ |U(y,b)|+|s'(y)|+|s''(y)| &\le P &&(0\le\Im y\le h-d/4),\\
+ |S_{j,t}(y)-S_{j,b}(y)| &\le P|t-b|/\rho(d) &&(0\le\Im y\le h-d/2)
+\end{aligned}
+\end{equation}
+for $|t-b|\le\rho(d)/(100q)$ and all $0\le j\le q$. Indeed apply the bound for $M(0)$ in the proof of Theorem~\ref{r:thm:mean} at depth $d/4$ with step radius $\rho(d)\le d/1000$, which is less than one hundredth of $d/4$. On the quarter-radius step disk through height $h-d/4+d/32$, including a fixed lower collar, it bounds $|U|$ by
+\[
+ C_3 d^{-A_0}(1+\log(4/d)+\log(1/\rho(d))).
+\]
+That argument uses just the height inequality on the open step disk. The last logarithm absorbs $\log(4/d)$. Cauchy's estimates with the spare phase margin $d/32$ give the first bound in \eqref{t:eq:P}. For the second, vary the step at fixed translated phase $y+jt$ and then translate on the central slice. The imaginary shift is at most $\rho(d)/100$ and there is a fixed fraction of $\rho(d)$ available for step differentiation. The basic collar handles shifts below zero. This proves \eqref{t:eq:P} by increasing $C,A$ just once, independently of the target.
+
+Throughout, a test probability $\nu$ has compact support in $\CC^\times$ and logarithmic potential $w\mapsto\int\log(1/|w-c|)\,\dd\nu(c)$ bounded above on $\CC$. We use the following observation from Section~\ref{r:sec:green}. A Borel exceptional set having zero mass for every such probability is polar. Indeed a nonpolar Borel set contains a compact set supporting a finite logarithmic energy probability. Restrict to a compact subset of positive mass on which its potential is bounded above and renormalize. The kernel is bounded below on the compact set squared, so the resulting potential is bounded above on its support. Comparison with a nearest point of the support adds at most $\log 2$ elsewhere. This observation will apply to convergence of nonnegative series by integration. We can combine countably many exceptions.
+
+\begin{lemma}[Switch at low speed]\label{t:lem:slow}
+Let $D_R(c)$ be the sum of $h-\Im y$, with multiplicities, at all solutions of $g(y)=c$ in one period with
+\[
+             0<\Im y\le R=h-d,\qquad |s'(y)|\le P(d)^{-1}.
+\]
+Then for any test probability $\nu$,
+\[
+                     \int D_R(c)\,\dd\nu(c)\le C_\nu
+\]
+uniformly for late $R$. The constant can also depend on the central slice.
+\end{lemma}
+
+\begin{proof}
+The counts are Borel. On compact phase sets the sum of a nonnegative continuous weight over the divisor is upper semicontinuous in $c$, by isolating its finitely many zeros in small disks and using preservation of the local count in each disk. Exhaust the indicated region by compact sets. Such counting also defines a locally finite measure on the phase cylinder by averaging the divisors,
+\[
+      \mu=\int\sum_{g(y)=c}\ord_y(g-c)\delta_y\,\dd\nu(c).
+\]
+Local finiteness follows from the same bound on compact sets over the compact target support. Measurability on Borel sets follows first on compact sets and then by the monotone class theorem on compact subcylinders.
+
+Use chordal distance $[z,c]=|z-c|/(\|(1,z)\|\|(1,c)\|)$ on the sphere and set
+\[
+        V(z)=\int\log(1/[z,c])\,\dd\nu(c),\qquad 0\le V\le M<\infty .
+\]
+The bound follows from the potential assumption on bounded disks and compact support near infinity. The integral representative is lower semicontinuous and $V(g)-\log\|(1,g)\|$ is superharmonic by integration. Distributionally,
+\[
+                   \Delta V(g)=2(g^\#)^2\,\dd A-2\pi\mu .
+\]
+
+On $0<r=\Im y<h-d/4$ put
+\[
+ Y=\frac{\log(P/|s'|)}{\log P},\qquad
+ Q=\frac54+\frac{V(g)}{4(1+M)},\qquad W_0=\min(Y,Q).
+\]
+Here $Y$ is nonnegative superharmonic, infinite at derivative zeros, and $\tfrac54\le Q<\tfrac32$. The branch $Y$ is selected in a neighborhood of $\{Y\le1\}$. Where $Y>1$ we have $|s'|<1$, hence $2(g^\#)^2\le |s'|^2/2\le1/2$. Thus $W_0-r^2/2$ is superharmonic. Indeed on this latter open set subtract the quadratic from both functions before taking the minimum. In the second branch the smooth term left after removing the superharmonic part has nonpositive Laplacian. On $\{Y>3/2\}$ the branch $Q$ is selected throughout. It follows by restricting the positive measure to this open set that
+\begin{equation}\label{t:eq:mu}
+ -\Delta W_0+\dd A\ \ge\ \frac{2\pi}{4(1+M)}
+                                     \mathbf1_{\{Y\ge2\}}\mu .
+\end{equation}
+No continuity of the potential on its support is needed.
+
+The horizontal mean $w(r)$ of $W_0-r^2/2$ is concave and bounded in absolute value by $2+h^2$. Equivalently use the concave representative of the distributional mean. Fix $0<r_1<h/2$ small enough that $s'$ is bounded away from zero through height $r_1$, by regularity on the real circle. For $R'=h-d/2$ concavity gives
+\[
+ \int_{(r_1,R')}(R'-r)\,\dd(-w'')(r)
+   =w(r_1)+(R'-r_1)w'_+(r_1)-w(R')=O_{h,r_1}(1)
+\]
+by the secant from $r_1/2$ to $r_1$. The measure $-w''$ is the vertical projection of the left side of \eqref{t:eq:mu} divided by $2\pi$ on one period. Every counted root has $Y\ge2$, is above $r_1$ for late $R$, and satisfies $h-r\le 2(R'-r)$. Integration proves the claim.
+\end{proof}
+
+\section{Matching at the same height}\label{t:sec:match}
+
+\subsection{Two consequences of periodic Jensen}
+
+Write $M_{j,t}^z(R)$ for the total mass of $\VV_{j,t}^z(R)$. The bottom may be changed to zero at cost $O(1)$, uniformly for $(t,z)$ close to $(b,c)$ at each fixed $R_0$. Indeed the number of zeros on any fixed compact subcylinder of the central domain stays bounded by isolation in disks and compactness on the remainder. Each $g_{j,b}$ is nonconstant by the translation law of its lift.
+
+Put $F_c(x,r)=\log|g(x+\ii r)-c|$ and let
+\[
+             \Lambda_R(c)=\int_\TT\log(1/[g(x+\ii R),c])\,\dd\lambda(x).
+\]
+For the central count, independent of site by translation, we have
+\begin{equation}\label{t:eq:total}
+ M_{j,b}^c(R)=\int_\TT F_c(x,R)\,\dd\lambda(x)+O(1)
+                          =m(R)/2-\Lambda_R(c)+O(1).
+\end{equation}
+For all $(t,z)\in\mathcal B_R(c)$ we also have
+\begin{equation}\label{t:eq:upper}
+                         M_{j,t}^z(R)\le m(R)/2+O(1).
+\end{equation}
+To see this, begin on a fixed basic negative row avoiding the central zeros. The log mean there and its first derivative are bounded uniformly for nearby parameters. The second distributional derivative of the log mean is the projection of the zero divisor, with multiplicities, since the horizontal average divides by $2\pi$. Integration against $R-r$ gives the first equality, also for the changed parameters with the corresponding logarithm. Compact lower rows cost $O(1)$ as above. A zero on the top row is harmless since the weight vanishes and the log mean is continuous by local factorization. Now
+\[
+ \log\|(1,g)\|=(-v_R)^++O(1),\qquad
+             \int_\TT(-v_R)^+\,\dd\lambda=(m(R)-R)/2
+\]
+on that row by the real mean of the periodic displacement at zero and holomorphy. This proves \eqref{t:eq:total}. For \eqref{t:eq:upper} use the pointwise upper bound $(-\Im S_{j,t})^++\log(1+|z|)$ for the changed logarithm, and \eqref{t:eq:P} to return to the translated central label with error at most $P^{-4}$ in its imaginary part.
+
+The same central estimate at $R'=h-d/2$ bounds the number of central visits with $0<\Im y\le R$ at any site by $O_c(P/d)$. Indeed each then has weight at least $d/2$ for bottom zero at $R'$, and $m(R')=O(P)$ by \eqref{t:eq:P}. Here and below constants with subscript $c$ may include all fixed billiard data.
+
+\subsection{Continuation disks}
+
+At any sufficiently late row $R$ keep the central roots through $R$ above zero with $|S'_{j,b}(y)|>P^{-1}$. The discarded weight for any bottom is at most $D_R(c)$ per site by translation. Use phase disks of radius
+\[
+                             \ell_R=P^{-2}/100 .
+\]
+In the concentric disk of radius $3\ell_R$, the Taylor error after the linear term is at most $P|y'-y|^2/2$ by \eqref{t:eq:P} and the basic collar. Thus $S_{j,b}(y')-S_{j,b}(y)$ has only the simple zero at the center and has modulus less than one throughout that disk. This also rules out another visit with a different additive lift. The smaller disks at each site are disjoint modulo the period. On their circles the same difference has modulus at least $P^{-3}/200$.
+
+For $(t,z)\in\mathcal B_R(c)$ solve inside each disk
+\[
+             S_{j,t}(y')-S_{j,b}(y)+\ii\log(z/c)=0
+\]
+using the branch vanishing at $z=c$. By \eqref{t:eq:P} the perturbation from the central equation is $O_c(P^{-4})$, also in the lower collar by basic analyticity. Rouch\'e gives exactly one simple root in each disk for all late rows. These roots satisfy $g_{j,t}(y')=z$. Local holomorphic implicit functions agree by uniqueness, including extensions to neighborhoods of points of the closed parameter disks. The sum of the maximal possible displacements is $O_c(\ell_R P/d)=o(1)$.
+
+Start with the retained centers strictly between the chosen bottom and $R$. If a disk meets the upper row we can omit its root at central weight cost at most $\ell_R$. The total of these costs is $O_c(\ell_RP/d)=o(1)$ by the bound for the number of visits. For a fixed bottom the disks meeting that row cost at most $O(1)$ in total by compactness. Hence a collection chosen before varying the parameters carries at least
+\begin{equation}\label{t:eq:survive}
+                    M_{j,b}^c(R)-D_R(c)-O(1)
+\end{equation}
+at every parameter. This collection remains in the count at any later row $R_1\ge R$ on the smaller parameter set $\mathcal B_{R_1}(c)$, with at least the same lower bound. The same argument works on an arc by starting in its interior at distance greater than $\ell_R$ from the endpoints. No disjointness between different sites is required.
+
+\subsection{Sampling by the desired lower bound}
+
+Let $f_0^*$ be any fixed continuous strictly increasing positive function of late rows tending to infinity, and choose $R_k$ by $f_0^*(R_k)=k^2$ for large integers $k$. For every $\beta>1/2$ we have
+\begin{equation}\label{t:eq:sample}
+               D_{R_k}(c)+\Lambda_{R_k}(c)=o(k^{2\beta})
+\end{equation}
+outside one polar set. In fact the integrals against any test probability of both terms are uniformly bounded, for the first by Lemma~\ref{t:lem:slow} and for the second by the bound on $V$. Divide by $k^{2\beta}$ and sum, taking a countable sequence of exponents decreasing to $1/2$. We use only finitely many functions $f_0^*$, namely $m$ and the rates in Theorem~\ref{t:th:arcs}. The function $m$ is convex by subharmonicity of the absolute imaginary label, continuous with $m(0)=0$, and $m(R)\ge R$ by the mean. Thus it is strictly increasing.
+
+\begin{proof}[Matching assertion of Theorem~\ref{t:th:profile}]
+Take $f_0^*=m$. For $R_k\le R<R_{k+1}$ use the collection from \eqref{t:eq:survive} at $R_k$. By \eqref{t:eq:total} and \eqref{t:eq:sample} its weight at row $R$ for every parameter of $\mathcal B_R(c)$ is at least $k^2/2-O(k^{2\beta})$. The full weight is at most $(k+1)^2/2+O(1)$ by \eqref{t:eq:upper}, proving the unmatched bound. The sum of absolute weight changes at the same row is at most the sum of displacements at stage $k$, hence even $o(1)$. The maximal displacement is at most $\ell_{R_k}$. This proves the matching assertion. In particular for any $C^1$ test,
+\begin{equation}\label{t:eq:transport}
+ \left|\int_\TT\chi\,\dd(\VV_{j,t}^z(R)-\VV_{j,b}^c(R))\right|
+                \le C_4\|\chi\|_{C^1}(1+m(R)^\beta),
+\end{equation}
+since each individual weight is at most $h$.
+\end{proof}
+
+\subsection{Arcs and rates near the rational step}
+
+For an integer $r\ge0$ put $f_r(R)=\tau_r(\log(1/(h-R)))$ with the rates $\tau_r$ of~\eqref{s:eq:inverse}. For each fixed $r$ this is a continuous strictly increasing function of late $R$ that tends to infinity.
+
+\begin{theorem}\label{t:th:arcs}
+Assume~\eqref{eq:standing}. Outside a polar exception in $c$, for every $R_0$ and $J$,
+\begin{equation}\label{t:eq:arcs}
+ \liminf_{R\uparrow h}\ \inf_{(t,z)\in\mathcal B_R(c)}
+     \frac{\sum_{j\in I_*}\VV_{j,t}^z(R)(J)}{f_r(R)}
+                       \ge a_1 |J|
+\end{equation}
+with $a_1>0$ absolute for each of the following choices.
+\begin{center}
+\begin{tabular}{ll}
+Sites $I_*$ & $r$\\ \hline
+$0,\ldots,q-1$ & $0$\\
+Two indices of cyclic distance one & $\lceil(q-2)/2\rceil$\\
+Two indices of cyclic distance two & $1+\lceil(q-3)/2\rceil$
+\end{tabular}
+\end{center}
+Use indices in $\{0,\ldots,q\}$ with distinct residues for a pair. Distance is measured modulo $q$ by the shorter path, so the last case requires $q\ge4$.
+
+For each $0\le j<q$ take the projective line through the two positions at $j,j+1$, continued by cancellation in phase for each fixed step. For its incidence count with $\gamma(z)$ on the same arc and between the same rows, \eqref{t:eq:arcs} holds with this single count in the numerator, the distance-one rate and constant $a_1/2$. Count zeros of the incidence pairing with multiplicities and the same weights, using local nonvanishing representatives and assigning infinite count to an identically vanishing pairing.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{t:th:arcs}]
+Sample now by $f_0^*=f_r$. Take an open arc $J'$ with closure in $J$, and a fixed bottom strictly between $R_0$ and $h$. Apply Theorem~\ref{s:th:labels} at $R_k$ on this smaller region. At $b$ a choice of site $q$ gives exactly the visits at site zero. For all large $k$ the continuation disks over $J'$ stay over $J$. By \eqref{t:eq:sample} with $\beta<1$ the total weight lost in transferring the central count is $o(k^2)$ for the finitely many sites. For $R_k\le R<R_{k+1}$ use these same disks and $f_r(R)<(k+1)^2$. This gives the assertion by letting $|J'|$ increase to $|J|$. The exception uses only \eqref{t:eq:sample} and the common exception in Theorem~\ref{s:th:labels}.
+
+For the chord choose sites $j,j+1$, including $q-1,q$ at the end. The line exists by transversality on basic real orbits and hence is well defined after cancellation on each nearby phase slice. Both endpoint identities continue. At either endpoint subtract the identity from the incidence pairing with $\gamma(z)$ using a common local lift of $\gamma$ near $z$. The resulting zero has order at least the multiplicity of the endpoint visit. The maximum of the two orders dominates half their sum, which proves the line estimate.
+\end{proof}
+
+\section{The angular distribution}\label{sec:angular}
+
+\begin{proof}[Completion of Theorem~\ref{t:th:profile}]
+By \eqref{t:eq:transport} and translation it suffices to treat the central site zero at $(b,c)$ with bottom zero. First \eqref{t:eq:total} and the pointwise upper bound for $F_c$ imply
+\[
+ \int_\TT |F_c(x,r)|\,\dd\lambda(x)\le m(r)+O_c(1).
+\]
+For $m(R_k)=k^2$ and $R_k\le R<R_{k+1}$ monotonicity of the total count in \eqref{t:eq:total} gives
+\[
+ 0\le\Lambda_R(c)\le\Lambda_{R_k}(c)+(2k+1)/2+O_c(1)
+                                  =O_{c,\beta}(1+m(R)^\beta).
+\]
+Thus $F_c(\cdot,R)$ differs from $(-v_R)^+$ in $L^1(\lambda)$ by at most this order, by the chordal distance formula.
+
+For $\chi\in C^2(\TT)$ put $l(r)=\int_\TT\chi(x)F_c(x,r)\,\dd\lambda(x)$. Testing the distributional Laplacian and integrating twice in $r$ gives
+\begin{equation}\label{t:eq:test}
+ \int_\TT\chi\,\dd\VV_{0,b}^c(R)=l(R)-l(0)-Rl'_+(0)
+         +\int_0^R(R-r)\int_\TT\chi''(x)F_c(x,r)\,\dd\lambda(x)\,\dd r .
+\end{equation}
+Local factorization gives continuity across rows containing zeros. The second derivative of $l$ is a locally finite measure, so the right slope exists and excludes zeros at zero height. The initial terms are $O_c(\|\chi\|_\infty+\|\chi''\|_\infty)$ by using \eqref{t:eq:test} first at a fixed small positive row, where the number of zeros is finite. The analogous formula for the harmonic function $v_r$ has zero count, and bounds
+\[
+ \left|\int_\TT\chi v_R\,\dd\lambda\right|
+      \le C_5\left(\|\chi\|_\infty+\|\chi''\|_\infty
+                                    \left(1+\int_0^R m(r)\,\dd r\right)\right).
+\]
+Since $(-v_R)^+=(|v_R|-v_R)/2$, these estimates prove \eqref{t:eq:error}. For a fixed smooth test the error is $o(m(R))$. Indeed $\int_0^R m(r)\,\dd r=o(m(R))$ by splitting the integral at a fixed row arbitrarily near $h$ and using monotonicity. Uniform approximation and \eqref{t:eq:upper} yield \eqref{t:eq:weak} for continuous tests, with no new exception.
+\end{proof}
+
+\section{Where one site accounts for visits}\label{sec:onesite}
+
+Let $f=f_{r_*}$ where $r_*$ is the maximum of the two values of $r$ for pairs of sites in Theorem~\ref{s:th:labels}, or the value for distance one when $q=3$. Call a set $F\subset\TT$ admissible if, on each orbit of addition by $b$, any two distinct sites outside $F$ have cyclic distance at least three in iterates of addition by $b$. Such a measurable set satisfies
+\[
+               |F|\ge 2\pi(1-\lfloor q/3\rfloor/q)\ge 4\pi/3
+\]
+by summing indicators around a cycle and integrating.
+
+\begin{theorem}\label{t:th:one}
+Assume~\eqref{eq:standing}. There are admissible finite unions $F_R$ of half-open intervals for late $R$, independent of $c$, $z$ and $R_0$, and an absolute $a_2>0$ such that outside a polar exception in $c$, for each $R_0$ and $0\le j\le q$,
+\begin{equation}\label{t:eq:moving}
+ \inf_{(t,z)\in\mathcal B_R(c)}
+     \frac{\VV_{j,t}^z(R)(J\cap(F_R-jb))}{f(R)}
+                  \ge a_2 |J\cap(F_R-jb)|-o(1)
+\end{equation}
+uniformly over open arcs as $R\uparrow h$. For the full arc count we also have a subsequence conclusion. From every sequence $R_l\uparrow h$ one can choose a subsequence and a fixed admissible Borel set $F$, independently of $c,J,R_0,j$, such that along this subsequence
+\[
+ \liminf_l\ \inf_{(t,z)\in\mathcal B_{R_l}(c)}
+        \frac{\VV_{j,t}^z(R_l)(J)}{f(R_l)}
+                           \ge a_2|J\cap(F-jb)|
+\]
+for every fixed arc and the same $c$, $R_0$ and $j$.
+\end{theorem}
+
+In particular the all-row lower limit at a single site is positive for $|J|>2\pi\lfloor q/3\rfloor/q$. These estimates leave open the analogous positivity on arbitrary short arcs. They do not decide whether a nonalgebraic table can have a translation band.
+
+The error scale in \eqref{t:eq:weak} could be larger than the desired pair rate. We instead select cells by their local characteristics at the pair rate. We remove the pole singularity from the count before allowing the cells to shrink.
+
+\subsection{Aligned rectangles}
+
+For each sufficiently large integer $n$ partition the circle into $q2^n$ half-open cells $C'$ of length $l_n=2\pi/(q2^n)<\min(1,h)$, starting at zero. The partitions are nested. Translation by $b$ permutes each generation in cycles of length $q$. Over the interior of $C'$ take a rectangle $Q$ of bottom $h-l_n$ and top $R$ with $0<h-R<l_n/8$. We call this last inequality the clearance condition. Take a pole $y_*$ strictly within $l_n/8$ horizontally of the midpoint and vertically of $h-l_n/2$, fixed once for each cell. For each orbit of cells translate one choice of pole along the orbit. We may meet all the genericity conditions of Sections~\ref{s:sec:exit}--\ref{sec:labelcounts} this way, since they exclude only finitely many discrete sets per orbit. Let $D_*$ be the disk of radius $l_n/8$ about the pole, compactly inside $Q$.
+
+Write $\omega_Q$ for harmonic probability from the pole and define
+\[
+ T_{C'}(R)=\int_{\partial Q}\log\|(1,g)\|\,\dd\omega_Q
+                    -\log\|(1,g(y_*))\|,\qquad
+ L_{C'}(R,c)=\int_{\partial Q}\log(1/[g,c])\,\dd\omega_Q .
+\]
+Use $T^*_{C'}$ for the corresponding disk characteristic. For every fixed generation, all sufficiently late $R$ satisfy
+\begin{equation}\label{t:eq:pair}
+ T_{C'}(R)+T_{C'+ib}(R)\ge f(R)/256\qquad(i=1,2)
+\end{equation}
+in all its cells. Indeed \eqref{s:eq:H} in Sections~\ref{s:sec:exit} and~\ref{sec:triple} bounds the harmonic average of the sum of the two absolute imaginary labels below by the pair rate divided by 64. That proof works on any fixed real interval of the indicated width, since rational endpoints there serve only for the countable choice in the later interpolation. The sum of the two characteristics is half this average up to a fixed additive error by harmonicity of the imaginary labels. So it is at least the pair rate divided by 128 less a fixed error. The translated term is exact by the pole choice. Both relevant rates are at least $f$, using cyclic distance one for $i=2$ when $q=3$.
+
+Let $G_Q,G_{D_*}$ be Green functions with singularity $\log(1/|y-y_*|)$ and extend the second by zero. Exclude the countably many center values of $g$. Subtract the disk Jensen formula from the rectangle formula. The pole terms cancel and the disk boundary loss is nonnegative, so
+\begin{equation}\label{t:eq:cancel}
+ \sum_{\substack{y\in Q\\g(y)=c}} (G_Q-G_{D_*})(y)\ord_y(g-c)
+                   \ge T_{C'}(R)-T^*_{C'}-L_{C'}(R,c).
+\end{equation}
+Boundary zeros cause no change, by factorization and the zero boundary value of the relevant Green function. The weight on the left satisfies
+\[
+               0\le G_Q-G_{D_*}\le C_6 (R-\Im y)/l_n
+\]
+with $C_6$ absolute. The lower bound follows by domain monotonicity. Outside the disk compare $G_Q$ with the reflected-pole formula in the half-plane below $R$. This gives the upper bound from $|y-y_*|\ge l_n/8$ and $R-\Im y_*\le l_n$. Inside the disk the difference is harmonic through the pole. Apply comparison from the disk circle with the same linear function.
+
+\subsection{Moving and fixed sets}
+
+\begin{proof}[Proof of Theorem~\ref{t:th:one}]
+Choose $R_k$ by $f(R_k)=k^2$. Let $n(k)$ tend to infinity sufficiently slowly that at $R_k$ the clearance condition, \eqref{t:eq:pair} and $T^*_{C'}\le k^2/2048$ hold through generation $n(k)$, beginning with the first generation used above. This is possible by finiteness at every fixed generation. All choices precede the target. Outside one polar exception,
+\begin{equation}\label{t:eq:cells}
+ \sum_k \frac1{k^2}\sum_{C'\ {\rm in\ generation}\ n(k)}
+                    l_{n(k)} L_{C'}(R_k,c)<\infty .
+\end{equation}
+Indeed the integral against a test probability of each boundary loss is at most the constant $M$ from the proof of Lemma~\ref{t:lem:slow}, and the lengths sum to $2\pi$. Include the exceptions from using any fixed generation in place of $n(k)$ for all sufficiently large $k$, as well as those in \eqref{t:eq:sample} and the countable center values.
+
+For $R_k\le R<R_{k+1}$ let $F^0_R$ be the union of cells of generation $n(k)$ with $T_{C'}(R_k)\ge k^2/512$. By \eqref{t:eq:pair} it is admissible. Form $F_R$ by extending each such half-open cell by $\ell_{R_k}$ at both ends, keeping the half-open convention. This superset remains admissible, and
+\[
+             |F_R\setminus F^0_R|\le 2q\,2^{n(k)}\ell_{R_k}
+                        \le \frac{4\pi\ell_{R_k}}{8(h-R_k)}=o(1)
+\]
+by the clearance condition. Sum \eqref{t:eq:cancel} over the original selected cells whose closures are inside $J+jb$ at distance greater than $\ell_{R_k}$ from its endpoints. For the full circle use all cells. At most $2l_{n(k)}+2\ell_{R_k}$ of $|(J+jb)\cap F_R^0|$ is lost. For late $k$ all bottoms exceed any fixed $R_0$ by a fixed positive margin. In each included cell the characteristic difference is at least $3k^2/2048$. Multiply by $l_{n(k)}/C_6$ and use \eqref{t:eq:cells}. The resulting lower bound for the linear count uses disjoint open cell interiors. Translate the visits back by $-jb$ at the central step. Their continuations stay in $J\cap(F_R-jb)$ after the disk selection of Section~\ref{t:sec:match}, since the displacement is strictly less than the extension at each end. Discarding slow visits and disks meeting the top and allowing displacement costs at most $D_{R_k}(c)+o(1)=o(k^2)$ across the entire collection. This loss is independent of the arc. Since $f(R)<(k+1)^2$, this proves \eqref{t:eq:moving}, for instance with $a_2=1/(4096 C_6)$.
+
+For the second conclusion, round each given row $R_l$ down to the corresponding $R_{k(l)}$. Pass to a subsequence along which the nonnegative quotient $T_{C'}(R_{k(l)})/k(l)^2$ converges in $[0,\infty]$ for every cell of every fixed generation. Select a cell if this limit is at least $1/512$. At each generation the selected union is admissible by \eqref{t:eq:pair}. Let $F$ be the limsup of those unions as the generation increases. Two sites one or two steps apart cannot both fail membership in $F$, since then both would be unselected at every sufficiently high generation.
+
+For fixed $J,j,R_0$ take selected cells with closure inside $J+jb$ and bottom strictly above $R_0$. They cover $F\cap(J+jb)$ by shrinking lengths. Their maximal members are disjoint by nesting and cover the same union. For any fixed finite subcollection of maximal members the preceding argument applies on the subsequence, using the limits of the characteristics and the fixed-generation versions of \eqref{t:eq:cells}. The quotients of these finitely many cells are eventually at least $1/1024$. The disk costs are fixed, so this absorbs them also when a limit equals $1/512$, and all arc and bottom margins are positive. Only the full arc count is used here. This gives the asserted lower limit with the total length of that subcollection. Take the supremum over the finite subcollections. No target was used in extracting the subsequence.
+\end{proof}
+
+\section{The heights off the real line}\label{sec:heights}
+
+\subsection{Obstructions}
+
+In this section the cover is the plane or a strip, $0<H\le\infty$, and $s$ is the lifted label on the \emph{primary domain} $-a<\Im y<h(t)$, with the product construction of \cite[\S4.1]{Heights} at nonreal steps. At finite height call a point of the upper row obstructed if $s$ has no joint holomorphic extension into the cover agreeing below. Such points form a nonempty closed set on the row modulo the period. Indeed local extensions on a full row would glue by agreement on a lower collar and enlarge the height.
+
+For $t$ nonreal let $\sigma=\operatorname{sign}\Im t$. The line
+\[
+                    M(y,t)=\mathcal L(y-\sigma t/2,t)
+\]
+is jointly meromorphic on the primary domain and past the upper impact row whenever $h(t)<\infty$, by \cite[\S4.1]{Heights}. In the primary domain $M(y,t)\cdot\Gamma(s(y,t))=0$ in homogeneous coordinates. By the choice of $B$ before Theorem~\ref{q:thm:holder} there are three nonconcurrent basic chords, transversality on the basic real phase circle and full rank of the line coordinates there. In particular no slice of $M$ lies in a pencil, that is, a family of lines through a fixed point. Here and below we use local reduced holomorphic representatives of meromorphic maps. Their common zeros in two variables are isolated. On a fixed slice remove any remaining common factors.
+
+\subsection{Continuity at nonreal steps}
+
+Fix $\beta\in B\setminus\RR$ with $h(\beta)<\infty$, and choose $0<4\delta<\min(a/2,|\Im \beta|,\pi)$. On a step neighborhood of $\beta$ the field $M$ is jointly meromorphic beyond height $h(\beta)+3\delta$. In a compact rectangle containing a full period through height $h(\beta)+2\delta$ and a lower collar of depth $\delta$ the counts of zeros of
+\[
+                             M(y,t)\cdot P
+\]
+are bounded uniformly for $t$ near $\beta$ and $P\in\CC\PP^2$. Indeed for each fixed $P$, on each representative patch the scalar on the central slice is nonzero as a germ by nonconcurrency, even if the representative has isolated common zeros. Use finitely many phase disks with boundaries avoiding the zeros, the argument principle for nearby $(t,P)$, and compactness in $P$. Removing common factors on the slice can only decrease the count.
+
+Suppose that distinct steps $t_n\ne \beta$ tend to $\beta$ with $h(t_n)\ge h(\beta)+2\delta$, decreasing $\delta$ if necessary. The lifts on these slices are locally bounded on a strip from the basic row to $h(\beta)+\delta$. Indeed every visit to one label class modulo a turn costs an incidence with one fixed point. The image of a phase disk of radius $\delta/2$ contains a disk of radius at least $c\delta |s_y|$ with the derivative taken at its center and $c>0$ absolute. This elementary disk estimate follows by maximizing derivative modulus times distance to the boundary and applying Cauchy and Rouch\'e on smaller disks, as in \cite[\S5.1]{Heights}. A disk of arbitrarily large radius in the image would give arbitrarily many visits to one class. Use the rectangle with an extra period on either side, and integrate vertically from the basic row. Montel's theorem now gives a subsequential limit $S(y)$ extending the central lift. It stays in the open cover even for $H<\infty$ by the maximum principle.
+
+On the central row the continued incidence $M(y,\beta)\cdot\Gamma(S(y))=0$ is simple in the label except at finitely many phases per period, allowing also for the indeterminacies of $M$. Indeed after local clearing, the test for the label derivative does not vanish identically by basic transversality. Off these exceptions the implicit function theorem gives joint solutions. Around each exception take a small phase circle that avoids all exceptions of the slice in a neighborhood of the row. The simple solutions glue on a thin annulus about the circle times a step disk by uniform proximity to $S$. They agree there with $s(\cdot,t_n)$ for all late $n$ by convergence and local uniqueness. By the contour formula all negative Laurent coefficients in phase are holomorphic in the step. They vanish at the distinct steps $t_n\to \beta$, hence identically. Cauchy filling gives a joint solution inside the circle, staying in the cover by the maximum principle. It agrees with the actual lift on a lower inner arc by uniqueness, then on the connected overlap below. These fillings and the simple extensions give a joint continuation across the whole row, impossible. Lower semicontinuity takes care of the infinite values. This proves continuity in Theorem~\ref{q:thm:holder}.
+
+\subsection{The tangent pencil at a lower support}
+
+Fix an obstruction $(y_0,t_0)$ at a nonreal step where $M$ is holomorphic of full rank at the point. Let $\phi$ be a real $C^2$ function touching $h$ from below at $t_0$. Put
+\[
+                          \rho(y,t)=\Im y-\phi(t).
+\]
+The strict negative side is in the primary domain locally. Use $M$ to identify a neighborhood with a dual chart. The complex tangent line of $\rho=0$ there is a pencil.
+
+\begin{lemma}\label{q:lem:fold}
+Suppose the quadratic part of $\rho$ on this complex line is strictly negative in some direction. The lift then has an ordinary square-root branch along a holomorphic graph $y=Y(t)$ through the obstruction. On the primary side the lift is locally of the form $A_1+B_1\sqrt{y-Y(t)}$ with $A_1,B_1$ holomorphic and $B_1(y_0,t_0)\ne0$. In a smaller patch $h(t)\le\Im Y(t)$ and only points of this graph can be obstructed.
+\end{lemma}
+
+\begin{proof}
+Take affine dual coordinates $(z,w)$ centered at the point with linear normal chosen so $\rho=\Re w+O(|z|^2+|w|^2)$. At each point of the negative side the incident point $\Gamma(s)$ defines a line through it in the dual chart. On the connected piece of this line in the negative side containing the given dual point, $s$ is constant. Indeed the base differential of incidence with the point held fixed is nonzero by regularity. Differentiating the actual incidence shows its label derivative is nonzero. The constant solution agrees locally by implicit uniqueness, then along the piece by identity.
+
+Consider $(0,-d)$ as $d\downarrow0$, passing to a subsequence along which the lines converge. If the limiting line is transverse to $w=0$, choose a unit direction on it with strictly negative real $w$ component. Short segments of fixed length from the starting points in approximating directions lie on the negative side and end at points converging strictly inside. If the limit is $w=0$, write the approaching lines as $w=-d+m_d z$, $m_d\to0$. Pass to a subsequence on which the nonzero slopes have limiting argument, or all slopes vanish. Choose a unit complex $e$ with negative quadratic part along $z=e u$, $w=0$, $u$ real, and $\Re(m_d e)\le-c|m_d|$ eventually for some $c>0$. The negative directions are open and antipodally symmetric. For $0\le u\le l$ and $l$ small fixed,
+\[
+                    \rho(eu,-d+m_d e u)\le-d/2-c|m_d|u-c' u^2
+\]
+after decreasing the positive constants. Indeed the other quadratic terms cost $O(u(d+|m_d|u)+(d+|m_d|u)^2)$ and the Taylor remainder is little-oh of the squared distance. Again the limiting endpoint is strictly inside.
+
+In either case constancy along the segments gives an interior limit $u_*$ of the starting labels, the value at that endpoint. Along the open limiting segment $s=u_*$. Temporarily use linear coordinates $(Z,W)$ with limiting line $W=0$. The incident lines for labels $u$ near $u_*$ have equations
+\[
+                     W=f(u)+Zm(u),\qquad f(u_*)=m(u_*)=0.
+\]
+The germ $f$ is nontrivial since the wall lies on no line. If $f'(u_*)\ne0$ the implicit solution at the origin agrees with $s$ near late starting points and extends it jointly, impossible. Here a small rectangle in the original phase times a small step disk has connected primary overlap by the common lower part. Thus $f'(u_*)=0$. The incidence derivative at the interior endpoint gives $m'(u_*)\ne0$. Use $m$ as parameter, writing $F(m)=f(u(m))$ of order $k\ge2$.
+
+A transverse limiting line is impossible. For small $Z$ on the inward ray, the negative side contains $|W|<c|Z|$ and $s(Z,0)=u_*$. There exists $m_c=O(|Z|^{1/(k-1)})$ with $F'(m_c)+Z=0$. On the $m$ disk of twice that bound, $|F(m)+Zm|=O(|Z|^{k/(k-1)})<c|Z|$. The identity
+\[
+                         s(Z,F(m)+Zm)=u(m)
+\]
+extends from a neighborhood of zero to this disk, contradicting differentiation at $m_c$.
+
+Thus take $(Z,W)=(z,w)$. Now $F(m_d)=-d$. If $k>2$, all $k$ small roots of $F(m)=-d$ are simple and lie in an annulus $c_1d^{1/k}<|m|<c_2d^{1/k}$. Throughout it $z=(-d-F(m))/m$ is $O(d^{1-1/k})=o(\sqrt d)$, so $(z,-d)$ lies in the negative side. The identity $s(z,-d)=u(m)$ extends from a neighborhood of $m_d$ throughout the annulus. At the $k$ roots it gives distinct labels at $(0,-d)$, impossible.
+
+For $k=2$ the critical graph is $w=F(m_c(z))+zm_c(z)$ with $F'(m_c(z))=-z$. Subtracting the graph from $F(m)+zm$ gives $(m-m_c(z))^2$ times a unit. A holomorphic change of $m$ therefore gives an ordinary square root. The graph is tangent to $w=0$ and is $y=Y(t)$ in the original variables, since the complex normal of $\rho$ has nonzero $y$ coefficient. The starting points have $\Im(y-Y(t))=-d+O(d^2)<0$ by tangency. Shrink the rectangle so that the critical graph stays inside it and both branches keep their labels in the open cover. Absorb a unit and take the square root on $\Im(y-Y(t))<0$. The branch agreeing at a late starting point agrees on the whole overlap below both heights in a small product rectangle, by connectedness through a common lower part. If $h(t)>\Im Y(t)$ this would give a holomorphic square root through a simple zero. Hence $h(t)\le\Im Y(t)$. The same branch extends jointly across every point of the upper row in the smaller patch off the graph, by local continuation of the square root.
+\end{proof}
+
+Let $D\subset B\setminus\RR$ be a disk on which $h$ is finite everywhere and harmonic on no nonempty open subdisk. Compute the following determinants from joint reduced representatives before any slice cancellation
+\[
+                 \mathsf J=\det(M,M_t,M_y),\qquad \mathsf W=\det(M,M_y,M_{yy}).
+\]
+Multiplication of the representative by a scalar multiplies either determinant by its cube. Both are nonzero as germs on every slice. For $\mathsf J$ use basic rank. For $\mathsf W$ use nonconcurrency. Indeed in affine coordinates $(u,v)$ on a regular piece, $u'v''-v'u''=0$ makes $v'/u'$ constant if $u'\not\equiv0$, and the vertical case is immediate.
+
+\begin{lemma}\label{q:lem:cubic}
+Suppose $\mathsf J$ does not vanish anywhere on the upper row at $t_0\in D$. For any $C^2$ lower support $\phi$ at $t_0$, writing $d\phi(t_0)[\tau]=\Im(a_1\tau)$, at some obstruction on this row we have
+\begin{equation}\label{q:eq:cubic}
+               |\mathsf W|\,|a_1|^3\le |\mathsf J|\|D^2\phi\|+C(1+|a_1|^2).
+\end{equation}
+Here $C$ uses only bounds on the representatives and their first two derivatives in the chosen local charts. Use the real Euclidean operator norm of the Hessian at $t_0$.
+\end{lemma}
+
+\begin{proof}
+At some obstruction the quadratic part on the complex tangent pencil must be nonnegative in all directions. Otherwise by Lemma~\ref{q:lem:fold} every obstruction is isolated on the compact row, giving finitely many since the obstruction set is closed. The remaining phases extend jointly. By continuity of $h$ and a finite cover, every nearby obstruction then lies on one of these branch graphs. Since $h\le\Im Y_j$ for each graph and every row has an obstruction, $h=\min_j\Im Y_j$ nearby. Some graph gives equality on an open subdisk by Baire, contrary to the choice of $D$.
+
+At the selected point the tangent pencil pulls back to a holomorphic graph $y=Y(t)$ with $Y'(t_0)=a_1$. Its fixed center is represented by $M\times(M_t+a_1M_y)$ at the point. Thus
+\[
+ Y''(t_0)=-\frac{\det(M,M_t+a_1M_y,M_{tt}+2a_1M_{yt}+a_1^2M_{yy})}{\mathsf J}.
+\]
+The nonnegative quadratic part gives $D^2\phi\le D^2\Im Y$. The latter has eigenvalues $\pm|Y''|$, so $|Y''|\le\|D^2\phi\|$ by testing with an eigenvector of its negative eigenvalue. Expanding the numerator gives \eqref{q:eq:cubic}.
+\end{proof}
+
+\subsection{A modulus from the minimum on circles}
+
+\begin{proof}[Proof of the H\"older assertions of Theorem~\ref{q:thm:holder}]
+Fix $\beta_0\in D$ and let $\nu$ be the largest vanishing order in $y$ of $\mathsf J,\mathsf W$ on the upper row there, with $\nu=0$ when neither vanishes. We prove a H\"older estimate of exponent $1/(\nu+2)$ uniformly in a neighborhood of $\beta_0$.
+
+Prepare both determinants in $y$ on a finite cover of the row by phase boxes times a common step disk. Each is a unit times a monic polynomial of degree at most $\nu$, allowing degree zero. Use smaller boxes with the units bounded below in modulus. By continuity all nearby rows are covered, and the first derivatives of the determinants in $t$ are bounded on the smaller boxes. Take $\beta$ in a smaller disk still and $0<r<1$ sufficiently small uniformly so the closed disk of radius $r$ about $\beta$ stays in that neighborhood. Write
+\[
+                      d=h(\beta)-\min_{|t-\beta|\le r}h(t).
+\]
+By local uniform continuity $d$ is uniformly small for small $r$. So it suffices to treat $0<d<1$ and $r<d^{\nu+2}$.
+
+At $\beta$ mark the imaginary parts of all roots of the prepared polynomials, at most a fixed number. Take the middle half of a longest gap in $[h(\beta)-3d/4,h(\beta)-d/4]$. This gives a closed interval $I_1$ of length at least $c d$ at distance at least $c d$ from all marks. At each $y$ in the smaller boxes with $\Im y\in I_1$, both determinants at $\beta$ have modulus at least $c'd^\nu$. For $|t-\beta|\le r$ and fixed phase the loss is $O(r)=O(d^{\nu+2})$. Thus half this lower bound holds on every row with $h(t)\in I_1$ in the disk, for small $r$. The lower bound for $\mathsf J$ gives the nonvanishing required in Lemma~\ref{q:lem:cubic}, and its upper bound enters the constant there.
+
+For $v\le\log r$ set
+\[
+              G(v)=h(\beta)-\min_{|t-\beta|\le e^v}h(t).
+\]
+This increases weakly from zero to $d$ and is convex by the minimum principle on annuli, comparing $h$ to the harmonic interpolation of circle minima in log radius. Disk and circle minima coincide. Write $A=G'_+$, nonnegative and nondecreasing. At almost every $v$ the derivative $A'$ exists and is finite, hence $G$ has the second order expansion there with derivatives $A,A'$ by integration. The set $E=\{v<\log r:h(\beta)-G(v)\in I_1\}$ is a bounded interval with $\int_E A\,\dd v=|I_1|\ge c d$.
+
+At such a twice differentiable point of $E$ choose a minimizing step $t_0$ at distance $s_1=e^v$ from $\beta$. The radial function $h(\beta)-G(\log|t-\beta|)$ is a lower bound for $h$ and agrees at $t_0$. Replace $G$ locally by its second order expansion plus $\epsilon$ times the squared log increment. This gives a smooth lower support with gradient norm $A/s_1$ and Hessian eigenvalues $(A-A'-2\epsilon)/s_1^2$ and $-A/s_1^2$. Applying \eqref{q:eq:cubic}, multiplying by $s_1^2$ and letting $\epsilon$ decrease to zero gives
+\[
+                  d^\nu A^3/s_1\le C(A'+A+A^2+s_1^2)
+                  \qquad\text{almost everywhere on }E.
+\]
+
+On each interval $\log(S/2)<v\le\log S$, $S=r2^{-j}$, $j=0,1,\ldots$, put $B_1=K\sqrt{S/d^\nu}$ for a fixed large $K$. On the portion of $E$ here with $A\le B_1$ the integral of $A$ is at most $B_1\log 2$. Where $A>B_1$ we have
+\[
+                         A\le C S d^{-\nu}A'/A^2
+\]
+almost everywhere. Indeed the other terms are absorbed since $d^\nu A^2/s_1\ge K^2$, $d^\nu A/s_1\ge K\sqrt{d^\nu/S}\ge K$ and $A\ge\sqrt S\ge s_1^2$. This latter portion is an interval up to endpoints. The integral there of $A'/A^2$ is at most $1/B_1$ by monotonicity of $-1/A$, since the integral of its almost everywhere derivative is at most its total increase. This allows jumps and singular continuous increase. The two portions together contribute $O(\sqrt{S/d^\nu})$. Summing gives $cd\le C\sqrt{r/d^\nu}$, or $d\le C' r^{1/(\nu+2)}$. The constants are uniform in $\beta$. Interchanging centers proves the local estimate.
+
+The centers with $\nu=0$ are open dense in $D$. The steps at which a zero of either determinant meets the row form a closed subset of $D$ by compactness and continuity. If it contained a subdisk, decompose the reduced zero loci into countably many local holomorphic graphs $y=Y(t)$ off countably many exceptional steps, removing singularities and critical values of projection. No component is vertical by slice nontriviality. Exhaust the graph domains by countably many compact subdisks. On each of them the set $h=\Im Y$ is closed. These and the countable exceptions would cover the given subdisk, yielding a harmonic subdisk by Baire. This contradiction proves density. The finite heights form an open dense set off the real diameter by continuity and superharmonicity. The harmonic open set together with the complement of its relative closure is dense there. The latter is covered by disks $D$. This proves the assertion for $h$, hence also for $h_{\mathcal L}$.
+\end{proof}
+
+For $\mu=-\Delta h/(2\pi)$ on $D$ the same argument bounds the mass of balls. With $\alpha=1/(\nu+2)$ as above, locally uniformly in $\beta$,
+\[
+          (\log 2)\,\mu(B(\beta,r))
+            \le h(\beta)-\mathop{\rm mean}_{|t-\beta|=2r}h(t)\le C r^\alpha
+\]
+by the circle mean formula. In particular $\mu$ gives zero mass in $D$ to every Borel set of Hausdorff dimension zero.
+
+\section{Open questions}
+
+The main question is the one from the introduction. For analytic bands with regular impact projections we expect that the answer is no. For this conjecture we allow algebraic boundaries as well.
+
+\begin{conjecture}
+A bounded strictly convex planar billiard table with real analytic boundary of positive curvature that has an analytic translation band with regular impact projections is an ellipse.
+\end{conjecture}
+
+\begin{question}
+Assume~\eqref{eq:standing}. Does each single site visit every label outside a polar exception with divergent weight over every fixed arc?
+\end{question}
+Theorem~\ref{t:th:one} gives this for arcs longer than $2\pi\lfloor q/3\rfloor/q$.
+
+\begin{question}
+Do the probability densities $|v_R|/m(R)$ have a unique weak limit as $R\uparrow h$? Can they concentrate on a set of length zero?
+\end{question}
+
+\begin{question}
+Let $b$ be a rational step of finite height. Is there a power bound $h(t)\ge h(b)-C|t-b|^\sigma$ for complex $t$ near $b$?
+\end{question}
+Such a bound would give lower bounds by powers of the depth for both radii in Theorem~\ref{t:th:profile}, and by Theorem~\ref{r:thm:mean} it would give $m(R)=o(\log(1/(h-R)))$.
+
+\begin{question}
+Is the height locally H\"older at the boundary of a region of nonreal steps where it is harmonic?
+\end{question}
+
+\appendix
+
+\section{Arbitrarily slow escape without reflection}\label{app:slow}
+
+The bound on the mean in Theorem~\ref{r:thm:mean} alone cannot exclude uniform escape. Here we work with abstract labels, without the reflection equations.
+
+Fix $h>0$ and $b=2\pi p/q$ in lowest terms with $q\ge5$. Let $L(d)$ be any positive function tending to infinity as $d\downarrow0$. There is a holomorphic $s$ on $|\Im y|<h$ satisfying
+\[
+ s(y+2\pi)=s(y)+2\pi,\quad s(\bar y)=\overline{s(y)},\quad
+                 s'(x)>0\quad(x\in\mathbb R).
+\]
+Writing $g_j(y)=\exp(\ii s(y+jb))$, the cyclic tuple maps the phase annulus properly to $(\mathbb C^\times)^q$ and identifies it with the normalization of its image. Uniformly for $y=x+\ii(h-d)$,
+\[
+       \max_j|\Im s(y+jb)|\longrightarrow\infty,\qquad
+             |s(y)-y|=o(L(d)).
+\]
+No $g_j$ has an angular limit in the Riemann sphere at any point of the upper boundary. Moreover, for every $0\le j<q$, every $c\in\CC^\times$ and every nonempty open phase arc $J$, the sum of the depths of the distinct $c$-points of $g_j$ over $J$ in $0<\Im y<h$ diverges.
+
+Take $A_n=100^n$, $n\ge1$. Choose increasing positive integers $m_n$ congruent to 1 and 2 alternately modulo $q$, making them so large that
+\[
+  \sum_n 2m_n A_n e^{-m_n h}<1/2,\qquad
+  m_{n+1}/m_n\ge 100(n+1)^2,\qquad
+      L(d)\ge A_{n+1}^2\quad(0<d\le1/m_n).
+\]
+One can impose the first condition term by term. Put
+\[
+            s(y)=y+\sum_{n\ge1}A_n e^{-m_n h}
+                                (e^{-\ii m_n y}+e^{\ii m_n y}).
+\]
+The series converges normally on the strip and has the stated real and periodic properties. On the upper half the positive-frequency terms have a bounded sum in modulus. The negative terms at depth $d$ have amplitudes $a_k=A_k e^{-m_k d}$.
+
+For $1/m_{n+1}<d\le 1/m_n$, the terms with $k\ge n+2$ have total amplitude $o(1)$ uniformly as $n\to\infty$, since $m_kd\ge m_k/m_{k-1}\ge100 k^2$. The rest cost $O(A_{n+1})$, proving the upper bound on the displacement. For the lower bound take the discrete Fourier coefficient
+\[
+            \frac1q\sum_{j=0}^{q-1}\Im s(y+jb)\,e^{\ii m_n jb}.
+\]
+The linear part contributes zero. The $n$-th negative frequency contributes modulus $a_n/2\ge A_n/(2e)$, its conjugate vanishes, and both characters of the next frequency vanish by the distinct residues $\pm1,\pm2$. Earlier negative terms cost at most $\sum_{k<n} A_k<A_n/99$. The remaining terms are bounded. This proves the lower bound and hence properness by conjugation.
+
+The product $\prod_j g_j$ is a fixed unit constant times $e^{\ii qy}$ by the missing zero residue. Thus the tuple is an immersion, and possible other preimages differ by $2\pi l/q$. No such nontrivial translation preserves $g_0$ identically, by the real diffeomorphism. The exceptional coincidences are discrete. Locally in the product coordinate the image is a finite union of holomorphic graphs, with distinct germs. Separating the germs recovers the phase annulus, proving the normalization assertion.
+
+For limits and visits it suffices to consider $j=0$. At depth $1/m_n$ the leading wave has amplitude $A_n/e$, the earlier waves cost at most $A_n/99$, and the later ones are negligible. Within horizontal distance $2\pi/m_n$ of any given $x$ the imaginary part therefore attains both signs with magnitudes tending to infinity. This gives sequences in a fixed nontangential region tending to zero and infinity under $g_0$.
+
+Choose $\xi$ with $e^{\ii\xi}=c$. At the centers $y_l=2\pi l/m_n+\ii(h-1/m_n)$ with real parts in a fixed bounded closed subarc of positive length inside $J$, use disks of radius $1/(4m_n)$. The leading negative-frequency term is $(A_n/e)e^{-\ii z}$ for $z=m_n(y-y_l)$. On $|z|=1/4$ its difference from $A_n/e$ has modulus at least
+\[
+       (A_n/e)\big(1/4-(e^{1/4}-1-1/4)\big)>0.07 A_n.
+\]
+The sum of all other terms including $y$ is at most $A_n/99+O(1)+o(1)$ there, since $m_k d\ge (3/4)m_k/m_n$ for $k>n$. Choose a nearest translate $\xi+2\pi k$ to $A_n/e$ on its horizontal line, at distance at most $\pi+|\Im\xi|$ from the latter. The comparison function $e^{-\ii z}-1$ has exactly one zero in $|z|<1/4$, and it is simple. So Rouch\'e gives at least one $c$-point in each disk for large $n$. There are at least $c_J m_n$ disjoint disks per scale, all at depths between $3/(4m_n)$ and $5/(4m_n)$, disjoint across scales. This proves divergence even counting without multiplicity.
+
+For any fixed candidate wall on the label cylinder, with fixed reduced pairs, set
+$G(v)=1+\max_{|t|\le v+1}|M(t)|$ for the circular means in \eqref{r:eq:circle}. One may impose in addition $\log m_n\ge nG(h+4A_{n+1})$ and take $L(d)=\log(1/d)$ near zero. Then both circular means in \eqref{r:eq:circle} are uniformly $o(\log(1/d))$ in absolute value by the same scale decomposition. Thus \eqref{r:eq:circle} rules out these particular labels for that wall. The choice depends on the wall.
+
+\section{Large spherical derivatives and moderate integrated area}\label{app:walls}
+
+Fix $q\ge3$ and any positive continuous function $\mathsf B$ on $[0,\infty)$. There is a nonalgebraic real analytic strictly convex oval of positive curvature with plane cover satisfying $\mathcal E(\kappa)=O(\kappa \mathcal A(\kappa))$ and a sequence $u_n$ with $|\Im u_n|\to\infty$ such that
+\[
+                    Z^\#(u_n)/\mathsf B(|\Im u_n|)\longrightarrow\infty.
+\]
+Separately, for every integer $q\ge3$ there is a nonalgebraic real analytic strictly convex oval of positive curvature with plane cover satisfying $\mathcal G(\kappa)=O(\kappa \mathcal A(\kappa))$ and violating the bound $\log(1+Z^\#+W^\#)\le C(1+|\Im u|)$ of Theorem~\ref{r:thm:chord} for every finite $C$. This second assertion has no prescribed function $\mathsf B$. Both examples concern wall conditions alone. We make no claim of a translation band on either example.
+
+Put $\zeta=e^{\ii u}$, $R_n=e^n$, and fix sufficiently small $\lambda>0$. Set
+\[
+      F(\zeta)=\zeta+\sum_{n\ge1}\frac{\lambda_n}{\zeta-R_n},
+      \qquad Z=F(\zeta),\qquad W=F(1/\zeta).
+\]
+Use $\lambda_n=\lambda$ for even $n$ and arbitrary $0<\lambda_n\le\lambda e^{-n^2}$ for odd $n$. The series converges normally off its poles. On the unit circle $Z$ and $W$ are conjugate. The oval is a small $C^2$ perturbation of the positive unit circle, with positive curvature and strictly increasing polar angle of degree one. In particular it is embedded and strictly convex. We also have $F'(0)\ne0$ for small $\lambda$. A polynomial relation in $Z$ and $W$ would force its leading coefficient in $Z$ to vanish at the infinitely many distinct values $F(1/R_n)$ for large $n$ by inspection at the poles. Thus the oval is nonalgebraic.
+
+The label $u$ is canonical up to a real translation. Indeed the projective map of the $u$ plane lifts through the normalized boundary germs to their universal cover by the branch argument of \cite[Lemma~6.1]{Orbits}. A finite strip is impossible by Liouville. Write the lift as $a(u)$, so $a(u+2\pi)=a(u)+2\pi$ by the positive real turn. The holomorphic self-map $\zeta\mapsto e^{\ii a(u)}$ of $\CC^\times$ has finite fibers over every value on the unit circle. Such a fiber has fixed finite position, $W$ is injective near infinity and $Z$ near zero, and the preimages in any compact annulus are discrete and closed. Great Picard excludes essential ends. The map is thus a constant times a power of $\zeta$, and degree one and reality give the assertion.
+
+We first show $\mathcal E(\kappa)=O(\kappa^2)$ uniformly in the odd residues. Choose $s\in[\kappa+1,\kappa+2]$ a half-integer with fractional part $1/2$. At label heights $\pm s$ the distances of $\zeta$ from the positive poles are at least a fixed multiple of their respective radii. Thus $|Z|+|W|\le C e^s$ there. In the horizontal mean of $\phi_Z$ use
+\[
+                 \phi_Z=\log|b_Z|+\tfrac12\log(1+|Z|^2).
+\]
+The sum at $\pm s$ of the means of $\log|b_Z|$ less twice its mean at zero is $\sum_{1\le n<s}(s-n)$ by periodic Jensen, since the pair is reduced and the poles are simple at heights $-n$. The other term costs $O(s)$ from above. The same argument applies to $W$. Use \eqref{s:eq:mean} at $s-1$ and monotonicity of $\mathcal E$.
+
+For $|\zeta-R_n|<R_n/4$ write $x=\zeta-R_n$ and $F=H_n+\lambda_n/x$. Earlier poles have distance at least a constant times $R_n$ and later ones at least a constant times their own radius. Hence $H_n=\zeta+O(n/R_n)$ and $H_n'=1+O(n/R_n^2)$. The inequality
+\[
+        \frac{|\lambda_n/x|^2}{\lambda_n(1+|F|^2)}
+                     \le \frac{C(1+|H_n|^2)}{\lambda_n}
+\]
+gives $Z^\#\le CR_n^3/\lambda_n$, including at the pole by continuity. The bounded derivative $H_n'$ is absorbed in this estimate. Here differentiation in $u$ contributes a factor $|\zeta|$. The derivative of $W$ is bounded there.
+
+For every $|c|\le1$ and large $n$ the disk $|x|<2\lambda_n/R_n$ contains a preimage of $c$ under $F$. On its boundary $|x(H_n-c)|>\lambda_n$ and $H_n-c$ has no zero inside. Apply Rouch\'e to $x(H_n-c)+\lambda_n$. For even $n$ the density $\Theta$ on the larger disk is bounded by $C_\lambda e^{6n}$. Thus the even disks with sufficiently large $n\le\epsilon \kappa/8$ lie within the band for $\mathcal A(\kappa)$ and below its density cutoff for all large $\kappa$. The corresponding regions on the label cylinder are disjoint and each contributes at least the normalized spherical area of the unit disk, which is one half, by change of variables. Hence $\mathcal A(\kappa)\ge c_q \kappa$ for large $\kappa$, as required.
+
+For odd $n$ at the preimage of zero just found we have $|x|\asymp\lambda_n/R_n$ and $Z^\#\asymp R_n^3/\lambda_n$. The absolute imaginary label lies in $[n-1,n+1]$. Take $\lambda_n$ for odd $n$ also at most $e^{-n^3}/(1+\max_{[n-1,n+1]} \mathsf B)$ and relabel this subsequence to obtain the first assertion. For example, take $\mathsf B(v)=\exp(v^3)$. By definition $\mathcal E(\kappa)\ge((1-\epsilon)\kappa+1)\mathcal A(\kappa)$, so $\mathcal A(\kappa)=O(\kappa)$, and $\kappa \mathcal A(\kappa)=O(\kappa^2)$. But at $\kappa=|\Im u_n|$ we have $\mathcal G(\kappa)\ge \kappa^3$ for large $n$. Here the first condition of Theorem~\ref{s:th:chords} holds and the second one fails.
+
+For the second choice set $\lambda_n=\lambda e^{-n^2}$ at all odd $n$. The same preimages violate every exponential bound in absolute label height. For $|\zeta|\ge1$ outside the disks, $F'$ is uniformly bounded by summing $16\lambda/R_n^2$ for its nonlinear part. In the strip $|\Im u|\le \kappa+1$ the additional factor $|\zeta|$ is at most $e^{\kappa+1}$. Inside the disks meeting the band of height $\kappa+1$ we have $n\le \kappa+2$ and the preceding bound $Z^\#\le CR_n^3/\lambda_n$. The derivative of $W$ stays bounded on this half. By symmetry these estimates give $\mathcal G(\kappa)=O(1+\kappa^2)=O(\kappa \mathcal A(\kappa))$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{ADK}
+A.~Avila, J.~De Simoi and V.~Kaloshin,
+\emph{An integrable deformation of an ellipse of small eccentricity is an ellipse},
+Ann. of Math. (2) \textbf{184} (2016), 527--558.
+
+\bibitem{Birkhoff}
+G.~D.~Birkhoff, \emph{On the periodic motions of dynamical systems},
+Acta Math. \textbf{50} (1927), 359--379.
+
+\bibitem{Joint}
+B.~Chen,
+\emph{A local analytic integral at every rational leaf of a filled twist band},
+part of submission PC-12138 to Physics Commons, December 2026,
+\href{https://github.com/bochencs/pc12138-interior-caustic-annulus-analyticity-algebraic-rigidity/blob/96a097f0908ef105642ff08e9149180e5cb775b0/modules/JOINT-12138.md}{online repository}
+
+\bibitem{ChenAlg}
+B.~Chen, \emph{From an interior band to a grazing collar on an algebraic billiard table}, part of submission PC-12138 to Physics Commons, December 2026,
+\href{https://github.com/bochencs/pc12138-interior-caustic-annulus-analyticity-algebraic-rigidity/blob/96a097f0908ef105642ff08e9149180e5cb775b0/modules/ALGEBRAIC-12138.md}{online repository}
+
+\bibitem{Plessner}
+S.~J.~Gardiner and M.~Manolaki, \emph{A strong form of Plessner's theorem}, \href{https://arxiv.org/abs/2011.05874}{arXiv:2011.05874} (2020)
+
+\bibitem{Glu}
+A.~Glutsyuk,
+\emph{On complex algebraic caustics in planar and projective billiards},
+Regul. Chaotic Dyn. \textbf{31} (2026), 132--149,
+\href{https://arxiv.org/abs/2509.11257}{arXiv:2509.11257}
+
+\bibitem{Orbits}
+D.~Goel,
+\emph{Ellipses are the only convex analytic billiard tables with an integrable band and algebraic bounces},
+version~1, December 29, 2026,
+\href{https://doi.org/10.5281/zenodo.25769795}{doi:10.5281/zenodo.25769795}
+
+\bibitem{Heights}
+D.~Goel,
+\emph{Riesz mass for billiard continuation heights and harmonic contacts concentrates in dimension at most one},
+version~1, January 1, 2027,
+\href{https://doi.org/10.5281/zenodo.25861478}{doi:10.5281/zenodo.25861478}
+
+\bibitem{Huang}
+G.~Huang, \emph{Interior caustics and rigidity near noncircular ellipses},
+\href{https://arxiv.org/abs/2610.24848}{arXiv:2610.24848} (2026)
+
+\bibitem{KS}
+V.~Kaloshin and A.~Sorrentino,
+\emph{On the local Birkhoff conjecture for convex billiards},
+Ann. of Math. (2) \textbf{188} (2018), 315--380.
+
+\bibitem{Collar}
+OpenAI,
+\emph{Rigidity of smooth billiards with a continuous caustic collar},
+September 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/Rigidity-of-Smooth-Billiards-with-a-Continuous-Caustic-Collar-September-24-2026}{preprint}
+
+\bibitem{Poritsky}
+H.~Poritsky, \emph{The billiard ball problem on a table with a convex
+boundary---an illustrative dynamical problem},
+Ann. of Math. (2) \textbf{51} (1950), 446--470.
+\end{thebibliography}
+
+\end{document}
